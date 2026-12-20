@@ -34,7 +34,7 @@ class Check(HTMLParser):
         if tag=='link' and a['rel']!='canonical':
             assert Path(urlsplit(a['href']).path).is_file()
         if tag=='script' and 'src' in a:
-            assert Path(a['src']).is_file()
+            assert Path(urlsplit(a['src']).path).is_file()
         if tag=='img':
             if 'data-full' in a:
                 assert Path(a['data-full']).is_file()
@@ -66,6 +66,10 @@ for name,p in pages.items():
 home=pages['index.html']
 print('Bytes de portada con src base (sin srcset ni Instagram)',sum(Path(f).stat().st_size for f in home.images|{'style.css','script.js','instagram.js','index.html','img/favicon.png'}))
 
-for page in ['index.html','empresa.html','proyectos.html']:
-    assert 'resenas-google' in pages[page].ids
-    assert any(link.hostname=='www.google.com' and '0x5a353956435c8435' in link.path for link in pages[page].links)
+for page in pages.values():
+    assert 'manos_expertas_spa' not in page.html
+    assert 'https://www.instagram.com/manosexpertas_chile/' in page.html
+assert home.html.count('class="frente-fotos"') == 3
+css=Path('style.css').read_text()
+assert '.frente:nth-child(even) .frente-fotos { order: 2; }' in css
+assert not re.search(r'\.frente-fotos[^{}]*\{[^}]*position:\s*absolute',css)

@@ -45,12 +45,13 @@ La portada conserva los tres enlaces de servicio. Se adaptaron la tipografía ed
 
 Para regenerar las variantes desde los originales ejecuta `python3 fotos.py` con cwebp instalado y después `python3 build.py`. El sufijo -800 indica la variante intermedia. Se usa el ancho real de cada WebP. El visor solicita -hd al ampliar cuando existe.
 
-La portada usa instagram.js y el identificador de Behold del sitio original. La cuadrícula inicial usa seis fotos propias. La casilla permite cargar el feed y recordar la preferencia en localStorage. Desmarcarla restaura la galería local. Al regresar con permiso, se consulta el feed cuando entra en pantalla. La frecuencia de actualización de origen depende de Behold. Verificar el perfil, la cuota y la respuesta desde HTTPS antes de lanzar. Con CSP se debe permitir https://feeds.behold.so en connect-src y https://behold.pictures y sus subdominios en img-src.
 
 ### Calculadora de pintura
-El modelo considera recintos rectangulares idénticos, cuatro muros y cielo plano seleccionables. Descuenta puertas y ventanas únicamente de los muros. Para cada superficie multiplica área neta por manos, divide por el rendimiento y añade la reserva. Los valores iniciales son ejemplos. El costo usa el total de litros redondeado hacia arriba a centésimas y el precio ingresado por el visitante. No incluye redondeo a envases comerciales. El precio no se envía a WhatsApp. Las preferencias del feed están en el desplegable Actualizaciones de Instagram.
+El modelo considera recintos rectangulares idénticos, cuatro muros y cielo plano seleccionables. Descuenta puertas y ventanas únicamente de los muros. Para cada superficie multiplica área neta por manos, divide por el rendimiento y añade la reserva. Los valores iniciales son ejemplos. El costo usa el total de litros redondeado hacia arriba a centésimas y el precio ingresado por el visitante. No incluye redondeo a envases comerciales. El precio no se envía a WhatsApp.
 
 ### Compatibilidad y reseñas
 Las fotos secundarias de cada servicio ocupan la mitad del alto disponible menos 2 px para el espacio central. La prueba tests/responsive.html revisa el encuadre de los tres mosaicos tras decodificar las imágenes en 15 anchos. Ejecutarla con el servidor local y comprobar también Safari iOS y Chrome Android. Regenerar el sitio tras cada cambio de style.css para actualizar la versión de caché.
 
-La sección de reseñas de Google enlaza la ficha de Maps proporcionada por la empresa sin cargar recursos externos automáticamente. El texto de reseñas verificadas y autorizadas puede añadirse manualmente en src/contenido.json. La sincronización automática no está habilitada.
+Instagram carga automáticamente el widget original de Behold al acercarse a la sección. Verificar en Behold que la fuente esté conectada a @manosexpertas_chile. La carga transmite datos de conexión al proveedor.
+
+Para mostrar reseñas dentro del sitio completar reseñas en src/contenido.json con nombre, detalle, estrellas (entero 1 a 5) y publicar. Usar solo opiniones verificadas con permiso. El bloque se omite si está vacío. No hay sincronización de Google habilitada.

@@ -113,14 +113,16 @@ p { margin: 0 0 1em; }
 /* tres frentes en filas alternadas */
 .frente { display: grid; grid-template-columns: 7fr 5fr; gap: 0; background: #fff; border: 1px solid var(--linea); margin-bottom: 28px; }
 .frente:nth-child(even) { grid-template-columns: 5fr 7fr; }
-.frente:nth-child(even) /* Evitar que WebKit resuelva el alto de las dos miniaturas contra la columna completa. */
-.frente-fotos { position:relative; min-height:470px; overflow:hidden; }
-.frente-fotos img { position:absolute; display:block; object-fit:cover; }
-.frente-fotos > img { top:0; left:0; width:calc(60% - 2px); height:100%; }
-.frente-fotos .dos { position:absolute; top:0; right:0; bottom:0; width:calc(40% - 2px); }
-.frente-fotos .dos img { left:0; width:100%; height:calc(50% - 2px); }
-.frente-fotos .dos img:first-child { top:0; }
-.frente-fotos .dos img:last-child { bottom:0; }
+.frente:nth-child(even) .frente-fotos { order: 2; }
+.frente-fotos { display: grid; grid-template-columns: 3fr 2fr; gap: 4px; --alto-mosaico:470px; height:var(--alto-mosaico); }
+.frente-fotos > img, .frente-fotos .dos, .frente-fotos .dos img { min-height: 0; }
+.frente-fotos img { width: 100%; height: 100%; object-fit: cover; }
+/* La altura se reparte entre dos fotos y un espacio de 4 px, sin filas de grid anidadas. */
+.frente-fotos { grid-template-rows: minmax(0,1fr); overflow:hidden; }
+.frente-fotos img { min-width:0; }
+.frente-fotos .dos { display:flex; flex-direction:column; overflow:hidden; }
+.frente-fotos .dos img { flex:0 0 auto; height:calc((var(--alto-mosaico) - 4px) / 2); }
+.frente-fotos .dos img + img { margin-top:4px; }
 .frente-tx { padding: 40px 40px 36px; display: flex; flex-direction: column; }
 .frente-tx h3 { font-size: 2.05rem; }
 .frente-tx p { color: var(--gris); }
@@ -284,7 +286,6 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--azul); outl
   .triptico { height: 440px; }
   .frente, .frente:nth-child(even) { grid-template-columns: 1fr; }
   .frente:nth-child(even) .frente-fotos { order: 0; }
-  .frente-fotos { min-height:clamp(360px,55vw,500px); }
   .guia-grid { grid-template-columns: 1fr; }
   .guia-grid aside { position: static; }
 }
@@ -335,7 +336,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--azul); outl
   .cred b { font-size: 1.1rem; }
   .cred div { padding: 16px 12px 16px 0; }
   .cred div + div { padding-left: 12px; }
-  .frente-fotos { min-height:clamp(220px,76vw,360px); }
+  .frente-fotos { --alto-mosaico:320px; }
   .frente-tx { padding: 28px 22px; }
   .etapas { grid-template-columns: 1fr; }
   .etapas li, .etapas li + li { padding: 20px 0 0; border-left: 0; }
@@ -440,13 +441,8 @@ h1 { font-weight: 700; }
 .social { border-top:1px solid var(--linea); }
 .social-layout { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:clamp(32px,6vw,96px); align-items:center; }
 .social .btn { text-transform:none; font-size:1rem; letter-spacing:0; }
-.social-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(5px,1.1vw,16px); }
-.social-grid a { display:block; aspect-ratio:1; overflow:hidden; background:var(--sup); }
-.social-grid img { width:100%; height:100%; object-fit:cover; }
-.ig-options { margin-top:24px; }
-.ig-options label { cursor:pointer; font-weight:600; color:var(--azul-osc); }
-.ig-options input { margin:1px 0; }
-#ig-info,.social .nota { margin:8px 0 0; color:var(--gris); font-size:.85rem; }
+behold-widget:not([hidden]) { display:block; min-width:0; max-width:100%; }
+
 @media(max-width:1080px) {
   .hero .triptico { min-height:0; height:clamp(300px,50vw,460px); }
   .hero-tx { max-width:780px; }
@@ -511,8 +507,6 @@ h1 { font-weight: 700; }
 #calc-enviar { width:100%; }
 #calc-error:not(:empty) { color:#942d09; font-weight:600; }
 #r-precio:not(:empty) { margin-top:12px; font-weight:700; }
-.ig-options summary { cursor:pointer; color:var(--azul); font-size:.9rem; font-weight:600; }
-.ig-options[open] summary { margin-bottom:12px; }
 @media(max-width:960px) {
   .calc-sheet { position:static; }
   #calc .fila { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -527,12 +521,7 @@ h1 { font-weight: 700; }
 }
 @media(min-width:961px) { .calc-jump { display:none; } }
 
-.google-reviews { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px; margin-top:28px; padding:24px; background:var(--sup); border-left:4px solid var(--azul); }
-.google-reviews h3 { margin:0 0 6px; }
-.google-reviews p { margin:0; color:var(--gris); }
 @media(max-width:640px) {
-  .google-reviews { padding:20px 16px; }
-  .google-reviews .btn { width:100%; }
   .frente-tx .btn { width:100%; max-width:100%; padding-inline:10px; }
   .frente-tx { padding-inline:clamp(14px,5vw,22px); }
   .menu-btn { min-height:44px; }

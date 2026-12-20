@@ -64,7 +64,7 @@ def page(slug,title,desc,body,photo='',service=False,faq=False):
     schema = json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c')
     nav = part('header').replace(f'href="{filename}"',f'aria-current="page" href="{filename}"',1)
     footer = part('footer')
-    extra = '<script defer src="instagram.js"></script>' if slug=='index' else ''
+    extra = '<script defer src="instagram.js?v=behold2"></script>' if slug=='index' else ''
     if slug=='presupuesto':
         extra = '<script defer src="calculadora.js"></script>'
         footer = footer[footer.index('<footer'):].replace('href="presupuesto.html"','href="#contacto"')
@@ -118,9 +118,25 @@ faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in 
 contact = f'''<section class="sec"><div class="wrap split arriba">
 <div><h2>Preguntas frecuentes</h2><div class="faq">{faq}</div></div>
 {part("contacto")}</div></section>'''
-trust = part('testimonios')+optional('reseñas','Reseñas de Google')+optional('clientes','Clientes')
+def google_reviews():
+    cards = []
+    for review in data['reseñas']:
+        if not review.get('publicar'):
+            continue
+        stars = review['estrellas']
+        if stars not in range(1,6):
+            raise ValueError('Puntuación de Google fuera de rango')
+        cards.append(f"""<blockquote class="testi">
+<p aria-label="{stars} de 5 estrellas">{'★'*stars}{'☆'*(5-stars)}</p>
+<p>«{escape(review['detalle'])}»</p>
+<footer><b>{escape(review['nombre'])}</b>Google Maps</footer></blockquote>""")
+    if not cards:
+        return ''
+    return '<section id="resenas-google" class="mt"><h2>Reseñas en Google</h2><div class="testis">'+''.join(cards)+'</div></section>'
+
+trust = part('testimonios').replace('<!-- RESEÑAS -->',google_reviews())+optional('clientes','Clientes')
 gallery = part('proyectos').replace('loading="lazy"','data-thumb loading="lazy"')
-home = part('inicio')+part('servicios')+part('nosotros')+gallery+part('medidas')+trust+part('instagram').replace('loading=', 'data-social loading=')+part('zonas')+contact
+home = part('inicio')+part('servicios')+part('nosotros')+gallery+part('medidas')+trust+part('instagram')+part('zonas')+contact
 page('index','Pintura y remodelaciones en Santiago','Pintura y terminaciones para bodegas, locales y viviendas en Santiago, Valparaíso y O’Higgins. Consulta por obras por etapas.',home,faq=True)
 
 photos = re.findall(r'<img [^>]+>',part('servicios'))
