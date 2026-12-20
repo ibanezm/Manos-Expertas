@@ -1,3 +1,7 @@
+## Actualización posterior a 438143b
+
+Las mediciones y la ausencia de feed documentadas abajo corresponden a la primera entrega. La revisión B incorpora 18 imágenes HD derivadas de originales, 2 efectos CSS y un feed opcional. El proveedor recibe la IP solo tras activar la opción. Se guarda la preferencia local me-instagram-v1. Validar con asesoría la retención, la política y las condiciones del proveedor. La conexión real a Behold no se pudo validar por falta de DNS. Se probó la lógica en Node con datos simulados. Faltan navegador real, medición de rendimiento y comparación de encuadres. No se han usado los SVG de ejemplo del ZIP como obras.
+
 # Revisión del 20 de diciembre de 2026
 
 ## Fuentes y decisiones

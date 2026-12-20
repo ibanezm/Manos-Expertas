@@ -12,6 +12,7 @@ python3 tests/check.py
 node --check script.js
 node --check calculadora.js
 node tests/interactions.mjs
+node tests/instagram.mjs
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
@@ -34,6 +35,14 @@ Abre [la portada local](http://127.0.0.1:8080/) y [la matriz de anchos](http://1
    gh pr create --draft --base main --head redisenio-integral-web --title "Rediseño integral de Manos Expertas" --body-file PR.md
    ```
    Si main remoto avanzó, revisa diferencias y resuelve conflictos en la rama antes de aprobar. No fuerces el push.
-3. Tras la aprobación, publica solo los nueve HTML de la raíz, style.css, ambos JS, img/, robots.txt, sitemap.xml y CNAME en el dominio raíz. Si se usa Pages desde rama, verifica que no se publiquen archivos internos innecesarios. No subas tests, documentos ni originales al paquete de despliegue. El archivo heredado htaccess no está activo como .htaccess y GitHub Pages no aplica reglas Apache.
+3. Tras la aprobación, publica solo los nueve HTML de la raíz, style.css, script.js, calculadora.js, instagram.js, img/, robots.txt, sitemap.xml y CNAME en el dominio raíz. Si se usa Pages desde rama, verifica que no se publiquen archivos internos innecesarios. No subas tests, documentos ni originales al paquete de despliegue. El archivo heredado htaccess no está activo como .htaccess y GitHub Pages no aplica reglas Apache.
 4. Verifica HTTPS, redirección al host www, rutas, canonical, formularios y Search Console. Configura en el alojamiento compresión, revalidación de HTML, CSS y JS, y caché de imágenes con versionado al cambiarlas. Revisa en ensayo una CSP que permita Formspree en connect-src y form-action, recursos locales y bloqueo de marcos externos. No se asume control del servidor.
 5. Para comparar la versión anterior sin tocar la rama actual usa `git worktree add --detach ../manos-expertas-anterior 6cf7802`. Ante una regresión tras publicar, restaura el artefacto anterior o revierte el merge mediante otro PR.
+
+## Integración de la propuesta B
+
+La portada conserva los tres enlaces de servicio. Se adaptaron la tipografía editorial y el barrido de pintura del ZIP original. El trazo sobre las etapas usa CSS con animation-timeline cuando está disponible. No necesita dependencias ni altera el desplazamiento. El comparador queda pendiente de fotografías equivalentes.
+
+Para regenerar las variantes desde los originales ejecuta `python3 fotos.py` con cwebp instalado y después `python3 build.py`. El sufijo -800 indica la variante intermedia. Se usa el ancho real de cada WebP. El visor solicita -hd al ampliar cuando existe.
+
+La portada usa instagram.js y el identificador de Behold del sitio original. La cuadrícula inicial usa seis fotos propias. La casilla permite cargar el feed y recordar la preferencia en localStorage. Desmarcarla restaura la galería local. Al regresar con permiso, se consulta el feed cuando entra en pantalla. La frecuencia de actualización de origen depende de Behold. Verificar el perfil, la cuota y la respuesta desde HTTPS antes de lanzar. Con CSP se debe permitir https://feeds.behold.so en connect-src y https://behold.pictures y sus subdominios en img-src.

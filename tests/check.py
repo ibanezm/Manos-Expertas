@@ -36,6 +36,8 @@ class Check(HTMLParser):
         if tag=='script' and 'src' in a:
             assert Path(a['src']).is_file()
         if tag=='img':
+            if 'data-full' in a:
+                assert Path(a['data-full']).is_file()
             assert 'alt' in a
             if 'src' in a:
                 assert a['width'] and a['height'] and a['sizes']
@@ -62,4 +64,4 @@ for name,p in pages.items():
             assert not link.fragment or link.fragment in dest.ids,link
     print(name,len(p.links),'enlaces',len(p.images),'imágenes únicas')
 home=pages['index.html']
-print('Bytes portada con variantes grandes sin compresión HTTP',sum(Path(f).stat().st_size for f in home.images|{'style.css','script.js','index.html','img/favicon.png'}))
+print('Bytes de portada con src base (sin srcset ni Instagram)',sum(Path(f).stat().st_size for f in home.images|{'style.css','script.js','instagram.js','index.html','img/favicon.png'}))

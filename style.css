@@ -406,3 +406,76 @@ button:disabled { opacity: .65; cursor: wait; }
   .mbar a { min-height:48px; }
   .foto figcaption { overflow-wrap:anywhere; }
 }
+
+/* Propuesta B. Tipografía editorial solo para títulos de página y sección. */
+:root { --editorial: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+h1, h2:not(.h3) { font-family: var(--editorial); letter-spacing: -.03em; text-wrap: balance; }
+.kicker { display:flex; align-items:center; gap:14px; text-transform:uppercase; font-size:.76rem; font-weight:700; letter-spacing:.14em; margin-bottom:24px; color:var(--naranjo-hov); }
+.kicker::before { content:""; width:36px; height:3px; flex:none; background:var(--naranjo); }
+.hero { background:var(--azul-900); padding-top:0; }
+.hero-grid { align-items:stretch; }
+.hero-tx { display:flex; flex-direction:column; justify-content:center; padding:clamp(44px,5vw,84px) 0; }
+.hero .kicker { color:#ffab79; }
+.hero h1 { color:white; font-size:clamp(2.45rem,4.1vw,4rem); line-height:1.04; }
+.hero h1 b { color:#ffb083; font-style:italic; font-weight:400; }
+.hero .bajada { color:#d7e3e9; font-size:1.06rem; margin:0; }
+.hero .btn { padding:16px; font-size:.91rem; letter-spacing:.05em; }
+.hero .triptico { height:auto; min-height:540px; gap:4px; }
+.hero .panel img { position:absolute; inset:0; }
+.hero .panel::after { background:linear-gradient(transparent 45%,rgba(5,23,32,.94)); }
+.hero .panel:focus-visible { outline:3px solid #ffad75; outline-offset:-4px; }
+.hero .panel .rot b { width:100%; }
+.hero .cred { border-top:1px solid #ffffff24; }
+.hero .cred .wrap { padding:0; }
+.hero .cred .wrap > div { min-width:0; padding-block:24px; }
+.hero .cred b { font-size:1.08rem; }
+.hero .cred span { font-size:.88rem; }
+.etapas { position:relative; }
+.etapas::before { content:""; position:absolute; inset:-2px 0 auto; height:3px; background:var(--naranjo); transform-origin:left; }
+.social { border-top:1px solid var(--linea); }
+.social-layout { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:clamp(32px,6vw,96px); align-items:center; }
+.social .btn { text-transform:none; font-size:1rem; letter-spacing:0; }
+.social-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(5px,1.1vw,16px); }
+.social-grid a { display:block; aspect-ratio:1; overflow:hidden; background:var(--sup); }
+.social-grid img { width:100%; height:100%; object-fit:cover; }
+.ig-options { margin-top:24px; }
+.ig-options label { cursor:pointer; font-weight:600; color:var(--azul-osc); }
+.ig-options input { margin:1px 0; }
+#ig-info,.social .nota { margin:8px 0 0; color:var(--gris); font-size:.85rem; }
+@media(max-width:1080px) {
+  .hero .triptico { min-height:0; height:clamp(300px,50vw,460px); }
+  .hero-tx { max-width:780px; }
+  .hero h1 { font-size:clamp(2.25rem,6.5vw,3.85rem); }
+}
+@media(max-width:960px) {
+  .social-layout { grid-template-columns:1fr; }
+  .hero .cred .wrap > div { padding-block:16px; }
+}
+@media(max-width:640px) {
+  .hero .triptico { height:clamp(205px,62vw,325px); }
+  .hero-tx { padding:32px 0; }
+  .hero .kicker { font-size:.67rem; letter-spacing:.1em; margin-bottom:16px; gap:8px; }
+  .hero .bajada { font-size:1rem; }
+  .hero .acciones { margin-top:18px; gap:8px; }
+  .hero .acciones .btn { flex:1 1 120px; font-size:.78rem; padding:12px 6px; }
+  .hero .cred b { font-size:.96rem; }
+  .hero .cred span { font-size:.81rem; }
+  .etapas { padding-left:20px; border-top:0; }
+  .etapas::before { inset:0 auto 0 0; height:auto; width:3px; transform-origin:top; }
+}
+/* La foto ya está visible mientras la capa azul se retira. */
+@keyframes pincel { from { transform:scaleX(1); } to { transform:scaleX(0); } }
+@keyframes trazo { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@keyframes trazo-vertical { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+@media(prefers-reduced-motion:no-preference) {
+  .hero .panel::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(90deg,#ee6928 0 3px, #102f43a8 3px); transform-origin:right; animation:pincel .75s cubic-bezier(.65,0,.2,1) both; }
+  .hero .panel:nth-child(2)::before { animation-delay:.09s; }
+  .hero .panel:nth-child(3)::before { animation-delay:.18s; }
+  @supports (animation-timeline:view()) {
+    .etapas::before { animation:trazo linear both; animation-timeline:view(); animation-range:entry 0% cover 55%; }
+    @media(max-width:640px) { .etapas::before { animation-name:trazo-vertical; animation-range:entry 0% cover 75%; } }
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .panel:hover img, .foto .zoom:hover img { transform:none; }
+}

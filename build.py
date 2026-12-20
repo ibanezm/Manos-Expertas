@@ -15,8 +15,7 @@ urls = []
 def part(name):
     return (src/(name+'.html')).read_text()
 
-def image(match):
-    tag, path = match[0], match[1]
+def dimensions(path):
     buf = Path(path).read_bytes()
     if buf[12:16] == b'VP8X':
         w,h = [int.from_bytes(buf[n:n+3],'little')+1 for n in (24,27)]
@@ -25,14 +24,28 @@ def image(match):
         w,h = (bits & 16383)+1, ((bits>>14)&16383)+1
     else:
         w,h = [int.from_bytes(buf[n:n+2],'little') for n in (26,28)]
+    return w,h
+
+def image(match):
+    tag, path = match[0], match[1]
+    w,h = dimensions(path)
     small = path.replace('-800','').replace('.webp','-360.webp')
     sizes = '172px' if 'logo-' in path else '(max-width: 640px) 95vw, 52vw'
     if 'loading="eager"' in tag:
-        sizes = '(max-width: 1080px) 32vw, 225px'
+        sizes = '(max-width: 640px) 43vw, (max-width: 1080px) 36vw, 420px'
     if "data-thumb" in tag:
         sizes = '(max-width: 960px) 48vw, 290px'
+    if 'data-social' in tag:
+        sizes = '(max-width: 960px) 32vw, 220px'
+    hd = path.replace('-800.webp','-hd.webp')
+    candidates = f'{small} 360w, {path} {w}w'
+    if hd != path and Path(hd).exists():
+        candidates += f', {hd} {dimensions(hd)[0]}w'
+        if 'data-thumb' in tag:
+            tag = tag[:-1]+f' data-full="{hd}">'
+    tag = tag.replace(' data-social','')
     tag = re.sub(r' (width|height)="[^"]+"| data-thumb','',tag)
-    return tag[:-1]+f' width="{w}" height="{h}" srcset="{small} 360w, {path} {w}w" sizes="{sizes}">'
+    return tag[:-1]+f' width="{w}" height="{h}" srcset="{candidates}" sizes="{sizes}">'
 
 def page(slug,title,desc,body,photo='',service=False,faq=False):
     filename = slug+'.html'
@@ -49,7 +62,7 @@ def page(slug,title,desc,body,photo='',service=False,faq=False):
     schema = json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c')
     nav = part('header').replace(f'href="{filename}"',f'aria-current="page" href="{filename}"',1)
     footer = part('footer')
-    extra = ''
+    extra = '<script defer src="instagram.js"></script>' if slug=='index' else ''
     if slug=='presupuesto':
         extra = '<script defer src="calculadora.js"></script>'
         footer = footer[footer.index('<footer'):].replace('href="presupuesto.html"','href="#contacto"')
@@ -105,7 +118,7 @@ contact = f'''<section class="sec"><div class="wrap split arriba">
 {part("contacto")}</div></section>'''
 trust = part('testimonios')+optional('reseñas','Reseñas de Google')+optional('clientes','Clientes')
 gallery = part('proyectos').replace('loading="lazy"','data-thumb loading="lazy"')
-home = part('inicio')+part('servicios')+part('nosotros')+gallery+part('medidas')+trust+part('zonas')+contact
+home = part('inicio')+part('servicios')+part('nosotros')+gallery+part('medidas')+trust+part('instagram').replace('loading=', 'data-social loading=')+part('zonas')+contact
 page('index','Pintura y remodelaciones en Santiago','Pintura y terminaciones para bodegas, locales y viviendas en Santiago, Valparaíso y O’Higgins. Consulta por obras por etapas.',home,faq=True)
 
 photos = re.findall(r'<img [^>]+>',part('servicios'))

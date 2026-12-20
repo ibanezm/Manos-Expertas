@@ -39,7 +39,8 @@ let active;
 function display(button) {
   active = button;
   const image = dialog.querySelector('img');
-  image.src = button.querySelector('img').src;
+  const thumbnail = button.querySelector('img');
+  image.src = thumbnail.dataset?.full || thumbnail.src;
   image.alt = button.dataset.cap;
   dialog.querySelector('p').textContent = image.alt;
 }
