@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.manos-expertas.cl/sitemap.xml

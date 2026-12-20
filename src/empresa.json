@@ -1,0 +1,113 @@
+{
+  "name": "Manos Expertas Constructora",
+  "url": "https://www.manos-expertas.cl",
+  "telephone": "+56984251879",
+  "email": "contacto@manos-expertas.cl",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. Providencia 1208, Oficina 1603",
+    "addressLocality": "Providencia",
+    "addressRegion": "Región Metropolitana",
+    "addressCountry": "CL"
+  },
+  "areaServed": [
+    {
+      "@type": "State",
+      "name": "Región Metropolitana de Santiago",
+      "containsPlace": [
+        {
+          "@type": "City",
+          "name": "Santiago"
+        },
+        {
+          "@type": "City",
+          "name": "Providencia"
+        },
+        {
+          "@type": "City",
+          "name": "Las Condes"
+        },
+        {
+          "@type": "City",
+          "name": "Vitacura"
+        },
+        {
+          "@type": "City",
+          "name": "Ñuñoa"
+        },
+        {
+          "@type": "City",
+          "name": "Maipú"
+        },
+        {
+          "@type": "City",
+          "name": "La Florida"
+        }
+      ]
+    },
+    {
+      "@type": "State",
+      "name": "V Región de Valparaíso",
+      "containsPlace": [
+        {
+          "@type": "City",
+          "name": "Valparaíso"
+        },
+        {
+          "@type": "City",
+          "name": "Viña del Mar"
+        },
+        {
+          "@type": "City",
+          "name": "Quilpué"
+        },
+        {
+          "@type": "City",
+          "name": "Villa Alemana"
+        },
+        {
+          "@type": "City",
+          "name": "Quillota"
+        },
+        {
+          "@type": "City",
+          "name": "San Antonio"
+        },
+        {
+          "@type": "City",
+          "name": "Los Andes"
+        },
+        {
+          "@type": "City",
+          "name": "La Calera"
+        }
+      ]
+    },
+    {
+      "@type": "State",
+      "name": "VI Región del Libertador General Bernardo O'Higgins",
+      "containsPlace": [
+        {
+          "@type": "City",
+          "name": "Rancagua"
+        },
+        {
+          "@type": "City",
+          "name": "Machalí"
+        },
+        {
+          "@type": "City",
+          "name": "San Fernando"
+        },
+        {
+          "@type": "City",
+          "name": "Rengo"
+        },
+        {
+          "@type": "City",
+          "name": "Pichilemu"
+        }
+      ]
+    }
+  ]
+}
