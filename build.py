@@ -131,7 +131,7 @@ def google_reviews():
 <p>«{escape(review['detalle'])}»</p>
 <footer><b>{escape(review['nombre'])}</b>Google Maps</footer></blockquote>""")
     if not cards:
-        return ''
+        return part('featurable')
     return '<section id="resenas-google" class="mt"><h2>Reseñas en Google</h2><div class="testis">'+''.join(cards)+'</div></section>'
 
 trust = part('testimonios').replace('<!-- RESEÑAS -->',google_reviews())+optional('clientes','Clientes')

@@ -34,7 +34,10 @@ class Check(HTMLParser):
         if tag=='link' and a['rel']!='canonical':
             assert Path(urlsplit(a['href']).path).is_file()
         if tag=='script' and 'src' in a:
-            assert Path(urlsplit(a['src']).path).is_file()
+            if a['src']=='https://cdn.featurable.com/widget/v2/embed.js':
+                assert 'defer' in a
+            else:
+                assert not urlsplit(a['src']).netloc and Path(urlsplit(a['src']).path).is_file()
         if tag=='img':
             if 'data-full' in a:
                 assert Path(a['data-full']).is_file()
@@ -73,3 +76,8 @@ assert home.html.count('class="frente-fotos"') == 3
 css=Path('style.css').read_text()
 assert '.frente:nth-child(even) .frente-fotos { order: 2; }' in css
 assert not re.search(r'\.frente-fotos[^{}]*\{[^}]*position:\s*absolute',css)
+
+for name,page in pages.items():
+    expected = int(name in ('index.html','empresa.html','proyectos.html'))
+    assert page.html.count('https://cdn.featurable.com/widget/v2/embed.js') == expected
+    assert page.html.count('id="featurable-a6212e72-0372-4a11-a610-5fffd757d422" data-featurable-async') == expected

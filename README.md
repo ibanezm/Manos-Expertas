@@ -54,4 +54,4 @@ Las fotos secundarias de cada servicio ocupan la mitad del alto disponible menos
 
 Instagram carga automáticamente el widget original de Behold al acercarse a la sección. Verificar en Behold que la fuente esté conectada a @manosexpertas_chile. La carga transmite datos de conexión al proveedor.
 
-Para mostrar reseñas dentro del sitio completar reseñas en src/contenido.json con nombre, detalle, estrellas (entero 1 a 5) y publicar. Usar solo opiniones verificadas con permiso. El bloque se omite si está vacío. No hay sincronización de Google habilitada.
+El componente src/featurable.html carga el widget v2 de Featurable en la portada, Proyectos y Empresa. La selección de reseñas y la sincronización se administran desde Featurable. Comprueba la ficha y la carga en el dominio real. Mantén el arreglo reseñas vacío para usar el widget. Activar entradas manuales en ese arreglo sustituye el widget y requiere ajustar la prueba de integración.
