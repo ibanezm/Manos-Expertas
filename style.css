@@ -113,11 +113,14 @@ p { margin: 0 0 1em; }
 /* tres frentes en filas alternadas */
 .frente { display: grid; grid-template-columns: 7fr 5fr; gap: 0; background: #fff; border: 1px solid var(--linea); margin-bottom: 28px; }
 .frente:nth-child(even) { grid-template-columns: 5fr 7fr; }
-.frente:nth-child(even) .frente-fotos { order: 2; }
-.frente-fotos { display: grid; grid-template-columns: 3fr 2fr; gap: 4px; height: 470px; }
-.frente-fotos > img, .frente-fotos .dos, .frente-fotos .dos img { min-height: 0; }
-.frente-fotos img { width: 100%; height: 100%; object-fit: cover; }
-.frente-fotos .dos { display: grid; grid-template-rows: 1fr 1fr; gap: 4px; }
+.frente:nth-child(even) /* Evitar que WebKit resuelva el alto de las dos miniaturas contra la columna completa. */
+.frente-fotos { position:relative; min-height:470px; overflow:hidden; }
+.frente-fotos img { position:absolute; display:block; object-fit:cover; }
+.frente-fotos > img { top:0; left:0; width:calc(60% - 2px); height:100%; }
+.frente-fotos .dos { position:absolute; top:0; right:0; bottom:0; width:calc(40% - 2px); }
+.frente-fotos .dos img { left:0; width:100%; height:calc(50% - 2px); }
+.frente-fotos .dos img:first-child { top:0; }
+.frente-fotos .dos img:last-child { bottom:0; }
 .frente-tx { padding: 40px 40px 36px; display: flex; flex-direction: column; }
 .frente-tx h3 { font-size: 2.05rem; }
 .frente-tx p { color: var(--gris); }
@@ -281,6 +284,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--azul); outl
   .triptico { height: 440px; }
   .frente, .frente:nth-child(even) { grid-template-columns: 1fr; }
   .frente:nth-child(even) .frente-fotos { order: 0; }
+  .frente-fotos { min-height:clamp(360px,55vw,500px); }
   .guia-grid { grid-template-columns: 1fr; }
   .guia-grid aside { position: static; }
 }
@@ -331,7 +335,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--azul); outl
   .cred b { font-size: 1.1rem; }
   .cred div { padding: 16px 12px 16px 0; }
   .cred div + div { padding-left: 12px; }
-  .frente-fotos { height: 320px; }
+  .frente-fotos { min-height:clamp(220px,76vw,360px); }
   .frente-tx { padding: 28px 22px; }
   .etapas { grid-template-columns: 1fr; }
   .etapas li, .etapas li + li { padding: 20px 0 0; border-left: 0; }
@@ -356,9 +360,6 @@ h2 { font-size: clamp(1.75rem, 3.6vw, 3rem); }
 .hero-grid, .frente, .triptico, .frente-fotos, .split, .calc, .res, .fila, .cols { min-width: 0; }
 .panel .rot b { font-size: clamp(1rem, 1.6vw, 1.42rem); }
 .triptico { grid-template-rows: 100%; }
-.frente-fotos { grid-template-rows: 100%; }
-.frente-fotos .dos { grid-template-rows: repeat(2,minmax(0,1fr)); }
-.frente-fotos img { min-width: 0; }
 .btn { text-align: center; line-height: 1.25; }
 button:disabled { opacity: .65; cursor: wait; }
 .visor { text-align: center; }
@@ -375,7 +376,6 @@ button:disabled { opacity: .65; cursor: wait; }
   .logo img { max-width: 150px; }
 }
 @media(max-width: 960px) {
-  .nav.open { max-height: calc(100dvh - 150px); overflow: auto; }
   html:not(.js) .menu-btn { display: none; }
   html:not(.js) .hdr { position: static; }
   html:not(.js) .hdr .wrap { flex-wrap: wrap; }
@@ -396,7 +396,7 @@ button:disabled { opacity: .65; cursor: wait; }
   .btn { padding-inline: 12px; font-size: .95rem; }
 }
 :is(.hero-grid,.frente,.triptico,.frente-fotos,.split,.calc,.res,.fila,.cols,.form) > * { min-width:0; }
-.muestra { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:24px; }
+.muestra { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:24px; }
 .muestra img { width:100%; height:clamp(150px,38vw,420px); object-fit:cover; }
 .panel:hover, .panel:focus-visible {color:white}
 .ph-foto { overflow: clip; }
@@ -526,3 +526,19 @@ h1 { font-weight: 700; }
   .calc-dims,#calc .fila { grid-template-columns:1fr; }
 }
 @media(min-width:961px) { .calc-jump { display:none; } }
+
+.google-reviews { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px; margin-top:28px; padding:24px; background:var(--sup); border-left:4px solid var(--azul); }
+.google-reviews h3 { margin:0 0 6px; }
+.google-reviews p { margin:0; color:var(--gris); }
+@media(max-width:640px) {
+  .google-reviews { padding:20px 16px; }
+  .google-reviews .btn { width:100%; }
+  .frente-tx .btn { width:100%; max-width:100%; padding-inline:10px; }
+  .frente-tx { padding-inline:clamp(14px,5vw,22px); }
+  .menu-btn { min-height:44px; }
+  body { padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px)); }
+  .mbar a { min-width:0; overflow-wrap:anywhere; }
+}
+@media(max-width:960px) {
+  .nav.open { max-height:calc(100vh - 150px); max-height:calc(100dvh - 150px); overflow-y:auto; }
+}

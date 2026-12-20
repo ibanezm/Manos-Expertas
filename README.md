@@ -49,3 +49,8 @@ La portada usa instagram.js y el identificador de Behold del sitio original. La 
 
 ### Calculadora de pintura
 El modelo considera recintos rectangulares idénticos, cuatro muros y cielo plano seleccionables. Descuenta puertas y ventanas únicamente de los muros. Para cada superficie multiplica área neta por manos, divide por el rendimiento y añade la reserva. Los valores iniciales son ejemplos. El costo usa el total de litros redondeado hacia arriba a centésimas y el precio ingresado por el visitante. No incluye redondeo a envases comerciales. El precio no se envía a WhatsApp. Las preferencias del feed están en el desplegable Actualizaciones de Instagram.
+
+### Compatibilidad y reseñas
+Las fotos secundarias de cada servicio ocupan la mitad del alto disponible menos 2 px para el espacio central. La prueba tests/responsive.html revisa el encuadre de los tres mosaicos tras decodificar las imágenes en 15 anchos. Ejecutarla con el servidor local y comprobar también Safari iOS y Chrome Android. Regenerar el sitio tras cada cambio de style.css para actualizar la versión de caché.
+
+La sección de reseñas de Google enlaza la ficha de Maps proporcionada por la empresa sin cargar recursos externos automáticamente. El texto de reseñas verificadas y autorizadas puede añadirse manualmente en src/contenido.json. La sincronización automática no está habilitada.
