@@ -28,3 +28,7 @@ assert.equal(scripts[0].type,'module');
 scripts[0].onerror();
 assert(widget.hidden);
 console.log('OK enlace, widget Behold original y activación simulada');
+
+assert(html.includes('Síguenos en Instagram'));
+assert(!html.includes('Actualizaciones de Instagram'));
+assert(!html.includes('ig-switch'));
