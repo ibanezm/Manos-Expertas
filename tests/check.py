@@ -32,7 +32,7 @@ class Check(HTMLParser):
         if tag=='link' and a['rel']=='canonical':
             self.canonical=a['href']
         if tag=='link' and a['rel']!='canonical':
-            assert Path(a['href']).is_file()
+            assert Path(urlsplit(a['href']).path).is_file()
         if tag=='script' and 'src' in a:
             assert Path(a['src']).is_file()
         if tag=='img':
@@ -65,3 +65,7 @@ for name,p in pages.items():
     print(name,len(p.links),'enlaces',len(p.images),'imágenes únicas')
 home=pages['index.html']
 print('Bytes de portada con src base (sin srcset ni Instagram)',sum(Path(f).stat().st_size for f in home.images|{'style.css','script.js','instagram.js','index.html','img/favicon.png'}))
+
+for page in ['index.html','empresa.html','proyectos.html']:
+    assert 'resenas-google' in pages[page].ids
+    assert any(link.hostname=='www.google.com' and '0x5a353956435c8435' in link.path for link in pages[page].links)

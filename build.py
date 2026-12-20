@@ -2,6 +2,7 @@
 from pathlib import Path
 from html import escape
 import re
+import hashlib
 import json
 
 src = Path('src')
@@ -11,6 +12,7 @@ company = json.loads((src/'empresa.json').read_text())
 company.update({'@type':['HousePainter','GeneralContractor'], '@id':base+'#empresa',
                 'logo':base+'img/logo-manos-expertas.webp'})
 urls = []
+css_version = hashlib.sha256(Path('style.css').read_bytes()).hexdigest()[:10]
 
 def part(name):
     return (src/(name+'.html')).read_text()
@@ -93,7 +95,7 @@ def page(slug,title,desc,body,photo='',service=False,faq=False):
 <meta property="og:image" content="{base}img/{photo or 'bodega-nave'}-800.webp">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="img/favicon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={css_version}">
 <script type="application/ld+json">{schema}</script>
 <script defer src="script.js"></script>{extra}
 </head><body>
