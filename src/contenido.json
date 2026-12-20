@@ -1,0 +1,24 @@
+{
+  "servicios": [
+    ["pintura-industrial", "Industrial", "Pintura industrial y pisos epóxicos", "Pintura para bodegas, plantas y naves. Coordinamos los trabajos por sectores según los turnos, el tránsito y los tiempos de secado.", "bodega-nave",
+     "Muros, estructuras y pisos de alto tránsito", "Antes de cotizar revisamos el estado del soporte y el uso de cada zona. Distinguimos la pintura de muros y tabiques de los revestimientos epóxicos de piso y la instalación de adhesivos vinílicos.",
+     "¿Qué debe seguir en funcionamiento?", "Indica los pasillos de carga, los turnos y los equipos que no se pueden mover. Con esa información evaluamos qué sectores podemos aislar y cuándo volver a habilitarlos."],
+    ["locales-comerciales", "Comercial", "Pintura de locales comerciales y oficinas", "Renovamos fachadas, salas de atención y oficinas. Coordinamos las etapas de pintura con tus horarios de atención y apertura.", "local-salon",
+     "Del acceso al último detalle", "La fachada y la sala de ventas se ven con luces distintas. Revisamos contigo los colores, los encuentros con la madera y los remates en puertas y molduras para mantener la identidad del local.",
+     "¿El local recibe público durante la obra?", "Cuéntanos en qué franjas llegan clientes y proveedores. Podemos separar la intervención de baños, zonas de atención y áreas internas si los accesos lo permiten."],
+    ["remodelaciones", "Residencial", "Pintura y remodelación de casas y departamentos", "Pintura interior y exterior, papel mural y revestimientos para viviendas. Planifica desde una habitación hasta una remodelación integral.", "casa-living",
+     "Elige qué renovar en cada ambiente", "Un cambio de color sobre un muro liso requiere una preparación distinta a la de una superficie con papel mural o pintura suelta. Envíanos una vista del espacio y un detalle de los sectores que requieren reparación.",
+     "¿Vas a vivir en casa durante los trabajos?", "Definimos contigo el orden de las habitaciones, la protección de pisos y muebles y los horarios del edificio. Para comenzar, mide los muros y anota las puertas y ventanas de cada recinto."]
+  ],
+  "preguntas": [
+    ["¿Es posible pintar sin cerrar mi negocio?", "Depende de los accesos, la ventilación y los tiempos de secado. Si podemos aislar un sector, coordinamos el trabajo por etapas para que las otras áreas sigan funcionando."],
+    ["¿Qué necesito para pedir un presupuesto?", "Indica la comuna, el tipo de recinto, las superficies y el horario disponible. Si tienes fotos o medidas aproximadas, puedes enviarlas por WhatsApp."],
+    ["¿Trabajan fuera de Santiago?", "Sí. Además de la Región Metropolitana, atendemos obras en las regiones de Valparaíso y O’Higgins. Indica tu comuna para coordinar la visita."],
+    ["¿Aplican pisos epóxicos?", "Sí, en espacios industriales y productivos. Para evaluar la aplicación necesitamos conocer el estado del piso y el tipo de tránsito que recibe."],
+    ["¿Atienden viviendas particulares?", "Sí. Realizamos pintura interior y exterior, revestimientos y remodelaciones de casas y departamentos."],
+    ["¿Cuánto demora pintar un recinto?", "El plazo depende del estado de las superficies, la cantidad de manos, el secado y los horarios de acceso. Lo definimos al evaluar el alcance de la obra."]
+  ],
+  "casos": [],
+  "reseñas": [],
+  "clientes": []
+}

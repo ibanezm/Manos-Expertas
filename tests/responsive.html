@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Prueba local de anchos</title>
+<h1>Prueba de desbordamiento e imágenes</h1>
+<pre id="log"></pre><iframe title="Página en prueba" height="844"></iframe>
+<script type="module">
+const box = document.querySelector('iframe');
+const log = document.querySelector('#log');
+const xml = new DOMParser().parseFromString(await (await fetch('../sitemap.xml')).text(),'text/xml');
+for (const item of xml.querySelectorAll('loc')) {
+  const page = new URL(item.textContent).pathname.slice(1) || 'index.html';
+  for (const width of [320,390,768,1024,1440]) {
+    box.width = width;
+    await new Promise(resolve => { box.onload = resolve; box.src = '../'+page+'?test='+width; });
+    const doc = box.contentDocument;
+    const errors = [];
+    const root = doc.documentElement;
+    if (root.scrollWidth > root.clientWidth+1) errors.push('Desborde '+root.scrollWidth);
+    for (const img of doc.querySelectorAll('img[src]')) {
+      img.loading = 'eager';
+      await img.decode().catch(()=>errors.push(img.src));
+    }
+    if (width<=768) {
+      doc.querySelector('#menu-btn').click();
+      if (!doc.querySelector('#menu').offsetWidth) errors.push('Menú oculto');
+    }
+    log.textContent += page+' '+width+' '+(errors.join(', ')||'OK')+'\n';
+  }
+}
+log.textContent += 'Fin. Revisa también la consola y la composición visual.';
+</script></html>

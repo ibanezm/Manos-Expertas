@@ -1,0 +1,18 @@
+<div class="caja-form" id="contacto">
+<h2>Cuéntanos tu proyecto</h2>
+<p>Indica la comuna, qué necesitas renovar y si el recinto debe seguir funcionando.</p>
+<form class="form" action="https://formspree.io/f/xkorokqo" method="post">
+<label>Nombre<input type="text" autocomplete="name" name="nombre" required maxlength="90" pattern=".*\S.*"></label>
+<label>Correo electrónico<input type="email" name="email" autocomplete="email" required maxlength="180"></label>
+<label>Teléfono (opcional)<input type="tel" name="telefono" autocomplete="tel" maxlength="24"></label>
+<div class="fila">
+<label>Comuna<input type="text" name="comuna" required maxlength="90" pattern=".*\S.*"></label>
+<label>Tipo de obra<select name="tipo"><option>Industrial</option><option>Comercial</option><option>Residencial</option><option selected>Por definir</option></select></label>
+</div>
+<label>Descripción<textarea name="mensaje" rows="4" required maxlength="1200" placeholder="Por ejemplo, pintar los muros de una bodega de 20 × 10 m por sectores."></textarea></label>
+<p class="ayuda">Evita incluir datos sensibles. El formulario se envía a través de Formspree. También puedes escribirnos directamente por WhatsApp.</p>
+<label class="consent"><input type="checkbox" name="consentimiento" value="Solicitud de presupuesto v1" required><span>Autorizo a Manos Expertas SpA a usar estos datos para responder y preparar mi presupuesto según la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+<button class="btn btn-naranjo">Solicitar presupuesto</button>
+<p role="status"></p>
+<a href="https://wa.me/56984251879" class="btn btn-linea">Escribir por WhatsApp</a>
+</form></div>
