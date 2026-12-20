@@ -407,17 +407,22 @@ button:disabled { opacity: .65; cursor: wait; }
   .foto figcaption { overflow-wrap:anywhere; }
 }
 
-/* Propuesta B. Tipografía editorial solo para títulos de página y sección. */
-:root { --editorial: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
-h1, h2:not(.h3) { font-family: var(--editorial); letter-spacing: -.03em; text-wrap: balance; }
+/* Titulares de obra y portada */
+h1, h2:not(.h3) {
+  font-family: "Avenir Next", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.035em;
+  line-height: 1.09;
+  text-wrap: balance;
+}
+h1 { font-weight: 800; }
 .kicker { display:flex; align-items:center; gap:14px; text-transform:uppercase; font-size:.76rem; font-weight:700; letter-spacing:.14em; margin-bottom:24px; color:var(--naranjo-hov); }
 .kicker::before { content:""; width:36px; height:3px; flex:none; background:var(--naranjo); }
 .hero { background:var(--azul-900); padding-top:0; }
 .hero-grid { align-items:stretch; }
 .hero-tx { display:flex; flex-direction:column; justify-content:center; padding:clamp(44px,5vw,84px) 0; }
 .hero .kicker { color:#ffab79; }
-.hero h1 { color:white; font-size:clamp(2.45rem,4.1vw,4rem); line-height:1.04; }
-.hero h1 b { color:#ffb083; font-style:italic; font-weight:400; }
+.hero h1 { color:white; font-size:clamp(2.3rem,3.7vw,3.6rem); line-height:1.07; }
+.hero h1 b { color:#ffb083; font-weight:700; }
 .hero .bajada { color:#d7e3e9; font-size:1.06rem; margin:0; }
 .hero .btn { padding:16px; font-size:.91rem; letter-spacing:.05em; }
 .hero .triptico { height:auto; min-height:540px; gap:4px; }
@@ -445,7 +450,7 @@ h1, h2:not(.h3) { font-family: var(--editorial); letter-spacing: -.03em; text-wr
 @media(max-width:1080px) {
   .hero .triptico { min-height:0; height:clamp(300px,50vw,460px); }
   .hero-tx { max-width:780px; }
-  .hero h1 { font-size:clamp(2.25rem,6.5vw,3.85rem); }
+  .hero h1 { font-size:clamp(1.95rem,6.5vw,3.65rem); }
 }
 @media(max-width:960px) {
   .social-layout { grid-template-columns:1fr; }
