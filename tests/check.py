@@ -80,4 +80,4 @@ assert not re.search(r'\.frente-fotos[^{}]*\{[^}]*position:\s*absolute',css)
 for name,page in pages.items():
     expected = int(name in ('index.html','empresa.html','proyectos.html'))
     assert page.html.count('https://cdn.featurable.com/widget/v2/embed.js') == expected
-    assert page.html.count('id="featurable-a6212e72-0372-4a11-a610-5fffd757d422" data-featurable-async') == expected
+    assert page.html.count('id="featurable-462d477e-86ac-4ae2-a5a1-1a51bca47c3b" data-featurable-async data-location-code="es"') == expected
