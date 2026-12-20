@@ -36,5 +36,5 @@ input.checked=true;
 input.onchange();
 await tick();
 assert.equal(grid.children.length,6);
-assert.match(status.textContent,/galería local/);
+assert.match(status.textContent,/No se pudo actualizar/);
 console.log('OK consentimiento, carga, actualización, revocación y origen no admitido');

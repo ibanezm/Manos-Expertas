@@ -40,14 +40,14 @@ async function loadPosts() {
     if (!response.ok) throw new Error();
     const feed = await response.json();
     if (pending !== controller || !consent.checked) return;
-    if (feed.username !== 'manos_expertas_spa' || !feed.posts.length) throw new Error();
+    if (feed.username?.toLowerCase() !== 'manos_expertas_spa' || !feed.posts.length) throw new Error();
     const links = feed.posts.slice(0,6).map(postLink);
     await Promise.all(links.map(a => a.firstChild.decode()));
     if (pending !== controller || !consent.checked) return;
     grid.replaceChildren(...links);
     statusLine.textContent = 'Publicaciones de @manos_expertas_spa';
   } catch {
-    if (pending === controller) statusLine.textContent = 'Mostramos la galería local. Puedes ver las novedades desde el enlace al perfil.';
+    if (pending === controller) statusLine.textContent = 'No se pudo actualizar. Ver novedades en el perfil.';
   } finally {
     clearTimeout(timeout);
   }
@@ -64,7 +64,7 @@ consent.onchange = () => {
     else localStorage.removeItem(preference);
   } catch {}
   grid.replaceChildren(...localPhotos);
-  statusLine.textContent = 'Selección de fotos de nuestra galería.';
+  statusLine.textContent = '';
   if (consent.checked) loadPosts();
 };
 if (consent.checked) {

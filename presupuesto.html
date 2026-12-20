@@ -49,30 +49,71 @@
 <a href="https://wa.me/56984251879" class="btn btn-linea">Escribir por WhatsApp</a>
 </form></div>
 </div></section><section class="sec sec-sup" id="calculadora"><div class="wrap">
-<h2>Calculadora de pintura</h2>
-<p>Para un recinto rectangular. Descontamos 1,8 m² por puerta y 1,5 m² por ventana. Estimamos 10 m² por litro por mano. El rendimiento depende de la superficie y el producto.</p>
+<p class="kicker">Planifica tu proyecto</p>
+<h2>¿Cuánta pintura necesitas?</h2>
+<p>Ingresa las medidas interiores de un recinto rectangular. Los valores iniciales son un ejemplo.</p>
 <noscript>Activa JavaScript para calcular la superficie.</noscript>
 <form id="calc" class="calc" hidden>
 <div class="calc-form">
-<label>Recinto<select id="c-tipo"><option>Vivienda</option><option>Local</option><option>Bodega</option></select></label>
-<label>Largo (m)<input type="number" required min="1" max="80" step=".01" value="4" id="c-largo"></label>
-<label>Ancho (m)<input type="number" required min="1" max="80" step=".01" value="3.5" id="c-ancho"></label>
-<label>Altura (m)<input type="number" required min="2" max="12" step=".01" value="2.4" id="c-alto"></label>
+<fieldset><legend>01 · Superficies</legend>
+<div class="calc-picks">
+<label class="chk"><input type="checkbox" id="c-muros" checked> Muros</label>
+<label class="chk"><input type="checkbox" id="c-cielo" checked> Cielo</label>
+</div></fieldset>
 <div class="fila">
-<label>Puertas<input type="number" required min="0" max="20" value="1" id="c-puertas"></label>
-<label>Ventanas<input type="number" required min="0" max="40" value="1" id="c-ventanas"></label>
+<label>Recinto<select id="c-tipo"><option>Vivienda</option><option>Oficina</option><option>Local</option><option>Bodega</option></select></label>
+<label>Recintos iguales<input type="number" min="1" max="100" required value="1" id="c-cantidad"></label>
 </div>
-<label>Manos<select id="c-manos"><option>1</option><option selected>2</option><option>3</option></select></label>
-<label class="chk"><input type="checkbox" id="c-cielo"> Incluir cielo</label>
+<fieldset><legend>02 · Medidas por recinto</legend>
+<div class="calc-dims">
+<label>Largo (m)<input type="number" inputmode="decimal" required min=".1" max="200" step=".01" value="4" id="c-largo"></label>
+<label>Ancho (m)<input type="number" inputmode="decimal" required min=".1" max="200" step=".01" value="3.5" id="c-ancho"></label>
+<label>Altura (m)<input type="number" inputmode="decimal" required min=".1" max="30" step=".01" value="2.4" id="c-alto"></label>
+</div></fieldset>
+<fieldset id="aberturas"><legend>03 · Descuentos por recinto</legend>
+<div class="fila">
+<label>Puertas<input type="number" required min="0" max="100" value="1" id="c-puertas"></label>
+<label>Ventanas<input type="number" required min="0" max="100" value="1" id="c-ventanas"></label>
+</div>
+<details><summary>Ajustar medidas de puertas y ventanas</summary>
+<div class="fila">
+<label>Ancho puerta (m)<input id="c-pa" type="number" min=".01" max="200" step=".01" required value=".9"></label>
+<label>Alto puerta (m)<input id="c-ph" type="number" min=".01" max="30" step=".01" required value="2"></label>
+<label>Ancho ventana (m)<input id="c-va" type="number" min=".01" max="200" step=".01" required value="1.2"></label>
+<label>Alto ventana (m)<input id="c-vh" type="number" min=".01" max="30" step=".01" required value="1.25"></label>
+</div></details></fieldset>
+<fieldset><legend>Aplicación y materiales</legend>
+<div class="fila">
+<label>Manos en muros<select id="c-manos"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label>Manos en cielo<select id="c-capas"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label>Rendimiento (m²/L por mano)<input id="c-rinde" type="number" required min=".1" max="100" step=".1" value="10"></label>
+<label>Reserva (%)<input id="c-margen" type="number" required min="0" max="50" value="10"></label>
+</div>
+<label>Precio por litro (CLP, opcional)<input id="c-precio" type="number" min="1" max="1000000" placeholder="Usa el precio de tu pintura"></label>
+</fieldset>
+<a class="btn btn-azul calc-jump" href="#resumen-pintura">Ver resultado</a>
+<button class="btn btn-linea" type="reset">Restablecer ejemplo</button>
 </div>
 <div class="calc-plano">
-<svg id="calc-svg" role="img" aria-label="Esquema orientativo de los cuatro muros desplegados"></svg>
-<div aria-live="polite">
-<dl class="res"><div><dt>Muros</dt><dd id="r-muros"></dd></div><div><dt>Cielo</dt><dd id="r-cielo"></dd></div><div class="total"><dt>Total</dt><dd id="r-total"></dd></div><div><dt>Pintura</dt><dd id="r-pintura"></dd></div></dl>
-<p id="r-galones"></p></div>
-<p>El cálculo es orientativo. Al pulsar el botón se compartirán las medidas con WhatsApp para preparar tu mensaje.</p>
-<button class="btn btn-azul" type="button" id="calc-enviar">Cotizar medidas por WhatsApp</button>
-</div></form></div></section>
+<div class="calc-sheet" tabindex="-1" id="resumen-pintura">
+<h3>Resumen de pintura</h3>
+<p role="alert" id="calc-error"></p>
+<div id="calc-result">
+<svg id="calc-svg" viewBox="0 0 420 268" role="img" aria-label="Vista esquemática del recinto con el cielo separado"></svg>
+<div aria-live="polite" aria-atomic="true">
+<dl class="calc-lines">
+<div><dt>Descuento por aberturas</dt><dd id="r-desc"></dd></div>
+<div><dt>Muros netos</dt><dd id="r-muros"></dd></div>
+<div><dt>Cielo</dt><dd id="r-cielo"></dd></div>
+<div><dt>Superficie total</dt><dd id="r-total"></dd></div>
+</dl>
+<div class="calc-sum"><span>Pintura con reserva</span><strong id="r-litros"></strong><span id="r-galones"></span></div>
+<p id="r-precio"></p></div>
+</div>
+<p class="nota">Estimación para cuatro muros y cielo plano según tu selección. Ajusta el rendimiento según el envase. El costo solo considera pintura, sin preparación, herramientas ni mano de obra.</p>
+<button class="btn btn-naranjo" id="calc-enviar" type="submit">Cotizar por WhatsApp</button>
+<p class="nota">Al abrir WhatsApp se comparten las medidas y el cálculo. El precio que ingreses queda en tu dispositivo.</p>
+</div></div></form></div></section>
 
 </main><footer class="pie"><div class="wrap">
   <div class="cols">
