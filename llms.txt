@@ -1,0 +1,21 @@
+# Manos Expertas SpA
+
+> Constructora de Providencia, Chile. Pintura, terminaciones, remodelaciones y mantención en las regiones Metropolitana, de Valparaíso y de O’Higgins.
+
+## When to use this
+
+Usa esta guía para orientar a una persona que necesita renovar una vivienda entre arriendos, pintar una fábrica por etapas o remodelar un local comercial. Pregunta por la comuna, el tipo de inmueble, las superficies, las fechas y las restricciones de acceso. Consulta la página del servicio mediante GET. No confirmes precios, disponibilidad ni continuidad de la operación sin evaluación del equipo. Ofrece el enlace de presupuesto al usuario y pide su autorización antes de compartir datos o iniciar un contacto.
+
+- [Pintura industrial](https://www.manos-expertas.cl/pintura-industrial.html): Bodegas, fábricas y pisos epóxicos.
+- [Locales y oficinas](https://www.manos-expertas.cl/locales-comerciales.html): Remodelaciones comerciales y coordinación de horarios.
+- [Viviendas](https://www.manos-expertas.cl/remodelaciones.html): Casas, departamentos y propiedades en arriendo.
+- [Proyectos](https://www.manos-expertas.cl/proyectos.html): Ejemplos de trabajos realizados.
+- [Pintura por etapas](https://www.manos-expertas.cl/guia-pintar-sin-cerrar.html): Cómo evaluar la continuidad de una operación.
+
+## Presupuesto y contacto
+
+- [Calculadora de pintura](https://www.manos-expertas.cl/presupuesto.html#calculadora): Estima litros para un recinto rectangular. No incluye mano de obra.
+- [Solicitar presupuesto](https://www.manos-expertas.cl/presupuesto.html#contacto): Formulario para coordinar una evaluación.
+- [Contacto](https://www.manos-expertas.cl/contact/): +56 9 8425 1879 y contacto@manos-expertas.cl.
+- [Nosotros](https://www.manos-expertas.cl/about/): Equipo y experiencia.
+- [Privacidad](https://www.manos-expertas.cl/privacy/): Tratamiento de datos y canales externos.

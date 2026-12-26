@@ -10,6 +10,8 @@ class Check(HTMLParser):
         self.ids, self.stack, self.images = set(), [], set()
         self.links = []
         self.html = page.read_text()
+        if page.name == 'index.html' and page.parent != Path('.'):
+            self.html = self.html.replace('../', '')
         self.feed(self.html)
         assert not self.stack
         assert self.html.count('<h1>') == 1
@@ -58,9 +60,19 @@ class Check(HTMLParser):
         assert self.stack.pop()==tag,tag
 
 pages={p.name:Check(p) for p in Path('.').glob('*.html')}
-assert len(pages)==9
+pages['contact/'] = Check(Path('contact/index.html'))
+assert len(pages)==10
 assert {p.canonical for p in pages.values()}=={n.text for n in ET.parse('sitemap.xml').findall('.//{*}loc')}
+for alias, source in [('about','empresa'),('privacy','privacidad')]:
+    copy = Check(Path(alias, 'index.html'))
+    assert copy.html == pages[source+'.html'].html
+    pages[alias+'/'] = copy
 for name,p in pages.items():
+    if name.endswith('/'):
+        main = p.html.split('<main')[1].split('</main>')[0]
+        assert len(' '.join(re.sub('<[^>]*>', '', main).split())) >= 500
+    company = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',p.html)[1])['@graph'][0]
+    assert 'HousePainter' in company['@type'] and company['description'].strip()
     for link in p.links:
         if not link.scheme:
             dest=pages[link.path or name]
@@ -78,6 +90,6 @@ assert '.frente:nth-child(even) .frente-fotos { order: 2; }' in css
 assert not re.search(r'\.frente-fotos[^{}]*\{[^}]*position:\s*absolute',css)
 
 for name,page in pages.items():
-    expected = int(name in ('index.html','empresa.html','proyectos.html'))
+    expected = int(name in ('index.html','empresa.html','about/','proyectos.html'))
     assert page.html.count('https://cdn.featurable.com/widget/v2/embed.js') == expected
     assert page.html.count('id="featurable-462d477e-86ac-4ae2-a5a1-1a51bca47c3b" data-featurable-async data-location-code="es"') == expected

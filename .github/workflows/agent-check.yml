@@ -1,0 +1,23 @@
+name: Verify public agent endpoints
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Wait for Pages and check responses
+        run: |
+          for n in {1..20}; do
+            if curl -fsSL --max-time 8 https://www.manos-expertas.cl/llms.txt | cmp -s llms.txt -; then break; fi
+            sleep 8
+          done
+          node tests/agents.mjs --live

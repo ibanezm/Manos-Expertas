@@ -51,9 +51,16 @@ def image(match):
     tag = re.sub(r' (width|height)="[^"]+"| data-thumb','',tag)
     return tag[:-1]+f' width="{w}" height="{h}" srcset="{candidates}" sizes="{sizes}">'
 
+def nested_page(html):
+    # Keep fragment-only links on the current page, including the skip link.
+    html = re.sub(r'((?:href|src|data-full)=")(?![a-z]+:|/|#)', r'\1../', html)
+    return re.sub(r'(srcset="|, )img/', r'\1../img/', html)
+
 def page(slug,title,desc,body,photo='',service=False,faq=False):
     filename = slug+'.html'
     url = base+('' if slug=='index' else filename)
+    if slug == 'contact':
+        filename, url = 'contact/index.html', base+'contact/'
     urls.append(url)
     graph = [company]
     if service:
@@ -106,7 +113,11 @@ def page(slug,title,desc,body,photo='',service=False,faq=False):
 {body}
 </main>{footer}</body></html>
 '''
-    Path(filename).write_text(re.sub(r'<img src="([^"]+)"[^>]*>',image,html))
+    if slug == 'contact':
+        Path('contact').mkdir(exist_ok=True)
+
+    html = re.sub(r'<img src="([^"]+)"[^>]*>',image,html)
+    Path(filename).write_text(nested_page(html) if slug == 'contact' else html)
 
 def optional(key,title):
     cards = ''
@@ -181,5 +192,11 @@ page('empresa', 'Quiénes somos',
 page('guia-pintar-sin-cerrar','Cómo pintar por etapas sin cerrar','Una guía para organizar accesos, proteger las áreas de trabajo y evaluar la continuidad de una bodega o local durante la pintura.',part('guia'),'obra-proteccion')
 page('presupuesto','Presupuesto de pintura y remodelación','Cuéntanos qué quieres renovar. Si aún no conoces las medidas, usa la calculadora de superficie para estimar la pintura.', '<div class="wrap"><a class="btn btn-azul" href="#calculadora">Ir a la calculadora</a></div>'+contact+part('calculadora'))
 page('privacidad','Política de privacidad','Borrador para revisión jurídica. Conoce cómo se utilizan tus datos al solicitar un presupuesto a Manos Expertas.',part('privacidad'))
+page('contact', 'Contacto', 'Cómo pedir un presupuesto y coordinar una visita con Manos Expertas.', part('contact'))
+# Reuse the full Spanish pages and keep their existing canonical URLs.
+for alias, original in [('about', 'empresa'), ('privacy', 'privacidad')]:
+    Path(alias).mkdir(exist_ok=True)
+    html = Path(original+'.html').read_text()
+    Path(alias, 'index.html').write_text(nested_page(html))
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 Path('robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')

@@ -1,0 +1,10 @@
+{
+  "name": "manos-expertas-negotiation",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-04-01",
+  "workers_dev": false,
+  "routes": [
+    {"pattern":"www.manos-expertas.cl/*","zone_name":"manos-expertas.cl"},
+    {"pattern":"manos-expertas.cl/*","zone_name":"manos-expertas.cl"}
+  ]
+}
