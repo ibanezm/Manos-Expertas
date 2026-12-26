@@ -1,38 +1,38 @@
 <section class="sec sec-sup" id="calculadora"><div class="wrap">
-<p class="kicker">Planifica tu proyecto</p>
 <h2>¿Cuánta pintura necesitas?</h2>
-<p>Ingresa las medidas interiores de un recinto rectangular. Los valores iniciales son un ejemplo.</p>
+<p>Cambia las medidas del ejemplo por las de tu habitación. El resultado se actualiza al escribir.</p>
 <noscript>Activa JavaScript para calcular la superficie.</noscript>
 <form id="calc" class="calc" hidden>
 <div class="calc-form">
-<fieldset><legend>01 · Superficies</legend>
+<fieldset><legend>¿Qué vas a pintar?</legend>
 <div class="calc-picks">
 <label class="chk"><input type="checkbox" id="c-muros" checked> Muros</label>
-<label class="chk"><input type="checkbox" id="c-cielo" checked> Cielo</label>
+<label class="chk"><input type="checkbox" id="c-cielo" checked> Cielo (techo)</label>
 </div></fieldset>
-<div class="fila">
-<label>Recinto<select id="c-tipo"><option>Vivienda</option><option>Oficina</option><option>Local</option><option>Bodega</option></select></label>
-<label>Recintos iguales<input type="number" min="1" max="100" required value="1" id="c-cantidad"></label>
-</div>
-<fieldset><legend>02 · Medidas por recinto</legend>
+<fieldset><legend>¿Cuánto mide la habitación?</legend>
+<p class="nota">Mide el largo y el ancho en el piso. Para la altura, mide desde el piso hasta el cielo.</p>
 <div class="calc-dims">
 <label>Largo (m)<input type="number" inputmode="decimal" required min=".1" max="200" step=".01" value="4" id="c-largo"></label>
 <label>Ancho (m)<input type="number" inputmode="decimal" required min=".1" max="200" step=".01" value="3.5" id="c-ancho"></label>
-<label>Altura (m)<input type="number" inputmode="decimal" required min=".1" max="30" step=".01" value="2.4" id="c-alto"></label>
+<label id="altura-campo">Altura (m)<input type="number" inputmode="decimal" required min=".1" max="30" step=".01" value="2.4" id="c-alto"></label>
 </div></fieldset>
-<fieldset id="aberturas"><legend>03 · Descuentos por recinto</legend>
+<fieldset id="aberturas"><legend>¿Cuántas puertas y ventanas hay?</legend>
 <div class="fila">
 <label>Puertas<input type="number" required min="0" max="100" value="1" id="c-puertas"></label>
 <label>Ventanas<input type="number" required min="0" max="100" value="1" id="c-ventanas"></label>
 </div>
-<details><summary>Ajustar medidas de puertas y ventanas</summary>
+<details><summary>Cambiar el tamaño de puertas y ventanas</summary>
 <div class="fila">
 <label>Ancho puerta (m)<input id="c-pa" type="number" min=".01" max="200" step=".01" required value=".9"></label>
 <label>Alto puerta (m)<input id="c-ph" type="number" min=".01" max="30" step=".01" required value="2"></label>
 <label>Ancho ventana (m)<input id="c-va" type="number" min=".01" max="200" step=".01" required value="1.2"></label>
 <label>Alto ventana (m)<input id="c-vh" type="number" min=".01" max="30" step=".01" required value="1.25"></label>
 </div></details></fieldset>
-<fieldset><legend>Aplicación y materiales</legend>
+<details id="opciones-pintura"><summary>Más opciones: recintos, manos y precio</summary><div class="fila">
+<label>Recinto<select id="c-tipo"><option>Sin especificar</option><option>Vivienda</option><option>Oficina</option><option>Local</option><option>Bodega</option></select></label>
+<label>Recintos iguales<input type="number" min="1" max="100" required value="1" id="c-cantidad"></label>
+</div>
+<fieldset><legend>Pintura</legend>
 <div class="fila">
 <label>Manos en muros<select id="c-manos"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
 <label>Manos en cielo<select id="c-capas"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
@@ -40,27 +40,28 @@
 <label>Reserva (%)<input id="c-margen" type="number" required min="0" max="50" value="10"></label>
 </div>
 <label>Precio por litro (CLP, opcional)<input id="c-precio" type="number" min="1" max="1000000" placeholder="Usa el precio de tu pintura"></label>
-</fieldset>
+</fieldset></details>
 <a class="btn btn-azul calc-jump" href="#resumen-pintura">Ver resultado</a>
 <button class="btn btn-linea" type="reset">Restablecer ejemplo</button>
 </div>
 <div class="calc-plano">
 <div class="calc-sheet" tabindex="-1" id="resumen-pintura">
-<h3>Resumen de pintura</h3>
+<h3>Pintura estimada</h3>
 <p role="alert" id="calc-error"></p>
 <div id="calc-result">
-<svg id="calc-svg" viewBox="0 0 420 268" role="img" aria-label="Vista esquemática del recinto con el cielo separado"></svg>
+<svg id="calc-svg" viewBox="0 0 360 184" role="img" aria-label="Habitación vista desde arriba"></svg>
 <div aria-live="polite" aria-atomic="true">
-<dl class="calc-lines">
-<div><dt>Descuento por aberturas</dt><dd id="r-desc"></dd></div>
-<div><dt>Muros netos</dt><dd id="r-muros"></dd></div>
+<div class="calc-sum"><span>Necesitarás aproximadamente</span><strong id="r-litros"></strong><span id="r-galones"></span></div>
+<p id="r-precio"></p><p id="supuestos" class="nota"></p></div>
+<details><summary>Ver superficies y litros por separado</summary><dl class="calc-lines">
+<div><dt>Puertas y ventanas descontadas</dt><dd id="r-desc"></dd></div>
+<div><dt>Muros por pintar</dt><dd id="r-muros"></dd></div>
 <div><dt>Cielo</dt><dd id="r-cielo"></dd></div>
 <div><dt>Superficie total</dt><dd id="r-total"></dd></div>
 </dl>
-<div class="calc-sum"><span>Pintura con reserva</span><strong id="r-litros"></strong><span id="r-galones"></span></div>
-<p id="r-precio"></p></div>
+</details>
 </div>
-<p class="nota">Estimación para cuatro muros y cielo plano según tu selección. Ajusta el rendimiento según el envase. El costo solo considera pintura, sin preparación, herramientas ni mano de obra.</p>
+<p class="nota">Cálculo para una habitación rectangular. Revisa el rendimiento en el envase. El precio solo incluye pintura.</p>
 <button class="btn btn-naranjo" id="calc-enviar" type="submit">Cotizar por WhatsApp</button>
 <p class="nota">Al abrir WhatsApp se comparten las medidas y el cálculo. El precio que ingreses queda en tu dispositivo.</p>
 </div></div></form></div></section>

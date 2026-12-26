@@ -8,38 +8,34 @@
   const area = value => fmt(value) + ' m²';
   const liters = value => fmt(Math.ceil(value * 100 - 1e-8) / 100) + ' L';
 
-  // Vista axonométrica de un recinto. Se limita la proporción para mantener legibles las cotas.
+  // Planta esquemática. Se acotan las proporciones para que las medidas sean legibles.
   function draw(l, w, h, walls, ceiling) {
     const diagram = $('calc-svg');
-    const x = 246 * l / (l+w) + 38;
-    const y = 322 - x;
-    const z = Math.min(90, 38 + 50 * h / Math.max(l,w));
-    const left = 210 - (x+y)/2;
-    const back = left + x;
-    const right = left + x + y;
-    const front = left + y;
-    const top = 129;
-    const dx = x * .22, dy = y * .22;
-    const a = [left,top-dy], b = [back,top-dx-dy], c = [right,top-dx], d = [front,top];
-    const shift = ([u,v], delta) => [u,v+delta];
-    const poly = (points,fill) => '<polygon points="'+points.join(' ')+'" fill="'+fill+'"/>';
-    const label = (u,v,text) => '<text x="'+u+'" y="'+v+'">'+text+'</text>';
-    const roof = [a,b,c,d].map(p=>shift(p,-32));
-    diagram.innerHTML = '<g stroke="#497287" stroke-width="1.4" stroke-linejoin="round">'+
-      poly([a,b,c,d].map(p=>shift(p,z)), '#edf3f5')+
-      poly([a,b,shift(b,z),shift(a,z)], walls?'#80b2c9':'#f4f6f7')+
-      poly([b,c,shift(c,z),shift(b,z)], walls?'#bcdce6':'#f4f6f7')+
-      (ceiling ? poly(roof,'#ffb47d') : '') + '</g>'+
-      '<g fill="#102f43" font-size="15" font-weight="600" text-anchor="middle">'+
-      (ceiling ? label(210,17,'Cielo · '+area(l*w)) : '')+
-      label(111,251,'Ancho '+fmt(w)+' m') + label(303,251,'Largo '+fmt(l)+' m')+
-      (walls ? '<text transform="translate(23 157) rotate(-90)">Alto '+fmt(h)+' m</text>' : '')+'</g>';
+    const width = Math.max(116, Math.min(220, 130 * l / w));
+    const x = 205 - width / 2;
+    const lengthText = 'Largo ' + fmt(l) + ' m';
+    const widthText = 'Ancho ' + fmt(w) + ' m';
+    const heightText = walls ? 'Altura de los muros: ' + fmt(h) + ' m' : '';
+    diagram.setAttribute('aria-label', ['Vista desde arriba', lengthText, widthText, heightText].filter(Boolean).join('. '));
+    diagram.innerHTML = `
+      <rect x="${x}" y="42" width="${width}" height="100"
+        fill="${ceiling ? '#fce6d5' : '#fff'}" stroke="${walls ? '#245975' : '#a9bbc5'}"
+        stroke-width="${walls ? 6 : 2}" />
+      <path d="M${x} 27v8m0 -4h${width}m0 -4v8 M${x-14} 42h8m-4 0v100m-4 0h8"
+        fill="none" stroke="#637e8d" />
+      <g text-anchor="middle" fill="#15394d" font-size="15" font-weight="500">
+        <text x="205" y="21">${lengthText}</text>
+        <text transform="translate(${x-22} 92) rotate(-90)">${widthText}</text>
+        <text x="205" y="97" font-size="14">${ceiling ? 'Cielo' : 'Solo muros'}</text>
+        <text x="180" y="172">${heightText || 'Solo cielo'}</text>
+      </g>`;
   }
 
   function update() {
     const walls = field('muros').checked, ceiling = field('cielo').checked;
     $('aberturas').hidden = $('aberturas').disabled = !walls;
     field('alto').disabled = field('manos').disabled = !walls;
+    $('altura-campo').hidden = !walls;
     field('capas').disabled = !ceiling;
     const l=number('largo'), w=number('ancho'), h=walls?number('alto'):0;
     const count=number('cantidad'), doors=number('puertas'), windows=number('ventanas');
@@ -63,6 +59,12 @@
     const roofLiters = roofArea*number('capas')*factor;
     const total = wallLiters + roofLiters;
     draw(l,w,h,walls,ceiling);
+    const coats = [walls && number('manos'), ceiling && number('capas')].filter(Boolean);
+    const hands = n => n === 1 ? '1 mano' : n + ' manos';
+    const paint = new Set(coats).size === 1 ? hands(coats[0]) :
+      hands(coats[0]) + ' en muros y ' + hands(coats[1]) + ' en cielo';
+    $('supuestos').textContent = area(wallArea + roofArea) + ' en total · ' + paint +
+      ' · ' + fmt(number('rinde')) + ' m²/L por mano · ' + number('margen') + '% de reserva';
     $('r-desc').textContent = area(discount);
     $('r-muros').textContent = walls ? area(wallArea)+' · '+liters(wallLiters) : 'Sin muros';
     $('r-cielo').textContent = ceiling ? area(roofArea)+' · '+liters(roofLiters) : 'Sin cielo';
@@ -83,6 +85,10 @@
   }
   form.hidden = false;
   form.addEventListener('input',update);
+  form.addEventListener('invalid', event => {
+    const group = event.target.closest('details');
+    if (group) group.open = true;
+  }, true);
   form.addEventListener('reset',()=>setTimeout(update,0));
   form.addEventListener('submit',event=>{
     event.preventDefault();

@@ -10,7 +10,7 @@ function get(key) {
       contains(c){return get(key).classes.has(c)}, add(){} },
     setAttribute(k,v){this[k]=v}, toggleAttribute(){}, focus(){this.focused=true},
     addEventListener(k,fn){this[k]=fn}, querySelector:get, querySelectorAll:all,
-    appendChild(){}, checkValidity(){return !this.invalid},
+    appendChild(){}, checkValidity(){return !this.invalidFields},
     closest(){return this}, showModal(){this.open=true}, close(){this.open=false}
   });
   return elements.get(key);
@@ -63,6 +63,10 @@ env.window={open(url){outbound=decodeURIComponent(url)}};
 vm.runInContext(readFileSync('calculadora.js','utf8'),env);
 assert.equal(get('#r-total').textContent,'46,7 m²');
 assert.equal(get('#r-litros').textContent,'10,28 L');
+assert.match(get('#calc-svg').innerHTML, /Largo 4 m/);
+assert.match(get('#calc-svg').innerHTML, /Ancho 3,5 m/);
+assert.match(get('#calc-svg').innerHTML, /Altura de los muros: 2,4 m/);
+assert.match(get('#supuestos').textContent, /2 manos/);
 get('#c-cielo').checked=false;
 calc.input();
 assert.equal(get('#r-total').textContent,'32,7 m²');
@@ -74,6 +78,8 @@ get('#c-cantidad').value='2';
 get('#c-precio').value='12345';
 calc.input();
 assert.equal(get('#r-total').textContent,'28 m²');
+assert(get('#altura-campo').hidden && get('#aberturas').hidden);
+assert.match(get('#calc-svg').innerHTML, /Solo cielo/);
 assert.equal(get('#r-litros').textContent,'6,16 L');
 assert.match(get('#r-precio').textContent,/76.045/);
 calc.submit({preventDefault(){}});
@@ -82,7 +88,8 @@ get('#c-muros').checked=true;
 get('#c-puertas').value='40';
 calc.input();
 assert(get('#calc-enviar').disabled);
-calc.invalid=true;
+get('#c-puertas').value='1';
+calc.invalidFields=true;
 calc.input();
 assert(get('#calc-enviar').disabled);
 console.log('OK menú, visor, formulario, cielo, muros, precio, reserva, recintos, validación y WhatsApp simulado');

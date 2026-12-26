@@ -30,6 +30,8 @@ def dimensions(path):
 
 def image(match):
     tag, path = match[0], match[1]
+    if 'srcset="' in tag:
+        return tag
     w,h = dimensions(path)
     small = path.replace('-800','').replace('.webp','-360.webp')
     sizes = '172px' if 'logo-' in path else '(max-width: 640px) 95vw, 52vw'
@@ -66,7 +68,8 @@ def page(slug,title,desc,body,photo='',service=False,faq=False):
     footer = part('footer')
     extra = '<script defer src="instagram.js?v=behold2"></script>' if slug=='index' else ''
     if slug=='presupuesto':
-        extra = '<script defer src="calculadora.js"></script>'
+        version = hashlib.sha256(Path('calculadora.js').read_bytes()).hexdigest()[:10]
+        extra = f'<script defer src="calculadora.js?v={version}"></script>'
         footer = footer[footer.index('<footer'):].replace('href="presupuesto.html"','href="#contacto"')
         footer = footer.replace('<h3>', '<h2 class="h3">').replace('</h3>', '</h2>')
     intro = f'<p class="migas"><a href="index.html">Inicio</a> / Manos Expertas</p><h1>{title}</h1><p class="bajada">{desc}</p>'
@@ -136,7 +139,20 @@ def google_reviews():
 
 trust = part('testimonios').replace('<!-- RESEÑAS -->',google_reviews())+optional('clientes','Clientes')
 gallery = part('proyectos').replace('loading="lazy"','data-thumb loading="lazy"')
-home = part('inicio')+part('servicios')+part('nosotros')+gallery+part('medidas')+trust+part('instagram')+part('zonas')+contact
+logos = [
+    ('francia.webp', 'Embajada de Francia en Chile', 960, 968, 112),
+    ('casa-encanto.png', 'Cafetería Casa Encanto', 364, 219, 144),
+    ('renovatek.webp', 'Renovatek', 474, 475, 78),
+    ('ahosa.png', 'Ahosa', 500, 124, 166),
+]
+items = ''
+for file, name, width, height, size in logos:
+    path = 'img/clientes/' + file
+    items += (f'<li><img src="{path}" srcset="{path} {width}w" sizes="{size}px" '
+              f'width="{width}" height="{height}" alt="{name}"></li>')
+groups = f'<ul>{items}</ul><ul aria-hidden="true">{items}</ul>'
+marcas = part('marcas').replace('<!-- LOGOS -->', groups)
+home = part('inicio')+marcas+part('servicios')+part('nosotros')+gallery+part('medidas')+trust+part('instagram')+part('zonas')+contact
 page('index','Pintura y remodelaciones en Santiago','Pintura y terminaciones para bodegas, locales y viviendas en Santiago, Valparaíso y O’Higgins. Consulta por obras por etapas.',home,faq=True)
 
 photos = re.findall(r'<img [^>]+>',part('servicios'))
@@ -159,7 +175,9 @@ gallery = gallery.replace('</figure></div>', '</figure>'+part('archivo')+'</div>
 gallery = re.sub(r'<a class="btn btn-linea".*?</a>','',gallery)
 gallery = gallery.replace('<div class="grid-fotos">',filters+'</div><div class="grid-fotos">')
 page('proyectos','Obras y terminaciones','Explora proyectos industriales, comerciales y residenciales de Manos Expertas. Amplía las fotos para revisar los acabados.',gallery+optional('casos','Casos de obra')+trust)
-page('empresa','Manos Expertas SpA','Somos una constructora con oficina en Providencia. Realizamos pintura, terminaciones y remodelaciones para empresas y particulares.',part('nosotros')+part('zonas')+trust,'obra-pasillo')
+page('empresa', 'Quiénes somos',
+     'Somos Manos Expertas, una constructora con oficina en Providencia. Trabajamos con corredoras de propiedades, empresas y particulares en pintura, remodelaciones y mantención continua.',
+     marcas+part('alianzas')+part('nosotros')+part('zonas')+trust, 'obra-pasillo')
 page('guia-pintar-sin-cerrar','Cómo pintar por etapas sin cerrar','Una guía para organizar accesos, proteger las áreas de trabajo y evaluar la continuidad de una bodega o local durante la pintura.',part('guia'),'obra-proteccion')
 page('presupuesto','Presupuesto de pintura y remodelación','Cuéntanos qué quieres renovar. Si aún no conoces las medidas, usa la calculadora de superficie para estimar la pintura.', '<div class="wrap"><a class="btn btn-azul" href="#calculadora">Ir a la calculadora</a></div>'+contact+part('calculadora'))
 page('privacidad','Política de privacidad','Borrador para revisión jurídica. Conoce cómo se utilizan tus datos al solicitar un presupuesto a Manos Expertas.',part('privacidad'))

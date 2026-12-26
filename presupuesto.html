@@ -12,9 +12,9 @@
 <meta property="og:image" content="https://www.manos-expertas.cl/img/bodega-nave-800.webp">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=95b88a0af4">
+<link rel="stylesheet" href="style.css?v=f958b88612">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"name": "Manos Expertas Constructora", "url": "https://www.manos-expertas.cl", "telephone": "+56984251879", "email": "contacto@manos-expertas.cl", "address": {"@type": "PostalAddress", "streetAddress": "Av. Providencia 1208, Oficina 1603", "addressLocality": "Providencia", "addressRegion": "Región Metropolitana", "addressCountry": "CL"}, "areaServed": [{"@type": "State", "name": "Región Metropolitana de Santiago", "containsPlace": [{"@type": "City", "name": "Santiago"}, {"@type": "City", "name": "Providencia"}, {"@type": "City", "name": "Las Condes"}, {"@type": "City", "name": "Vitacura"}, {"@type": "City", "name": "Ñuñoa"}, {"@type": "City", "name": "Maipú"}, {"@type": "City", "name": "La Florida"}]}, {"@type": "State", "name": "V Región de Valparaíso", "containsPlace": [{"@type": "City", "name": "Valparaíso"}, {"@type": "City", "name": "Viña del Mar"}, {"@type": "City", "name": "Quilpué"}, {"@type": "City", "name": "Villa Alemana"}, {"@type": "City", "name": "Quillota"}, {"@type": "City", "name": "San Antonio"}, {"@type": "City", "name": "Los Andes"}, {"@type": "City", "name": "La Calera"}]}, {"@type": "State", "name": "VI Región del Libertador General Bernardo O'Higgins", "containsPlace": [{"@type": "City", "name": "Rancagua"}, {"@type": "City", "name": "Machalí"}, {"@type": "City", "name": "San Fernando"}, {"@type": "City", "name": "Rengo"}, {"@type": "City", "name": "Pichilemu"}]}], "@type": ["HousePainter", "GeneralContractor"], "@id": "https://www.manos-expertas.cl/#empresa", "logo": "https://www.manos-expertas.cl/img/logo-manos-expertas.webp"}]}</script>
-<script defer src="script.js"></script><script defer src="calculadora.js"></script>
+<script defer src="script.js"></script><script defer src="calculadora.js?v=07902de790"></script>
 </head><body>
 
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -25,7 +25,7 @@
 <header class="hdr"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Manos Expertas, inicio"><img src="img/logo-manos-expertas.webp" alt="Manos Expertas" width="770" height="244" srcset="img/logo-manos-expertas-360.webp 360w, img/logo-manos-expertas.webp 770w" sizes="172px"></a>
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span></span>Menú</button>
-  <nav class="nav" id="menu" aria-label="Principal"><a href="pintura-industrial.html">Industrial</a><a href="locales-comerciales.html">Comercial</a><a href="remodelaciones.html">Residencial</a><a href="proyectos.html">Proyectos</a><a href="empresa.html">Empresa</a><a class="btn btn-naranjo" aria-current="page" href="presupuesto.html">Presupuesto</a></nav>
+  <nav class="nav" id="menu" aria-label="Principal"><a href="pintura-industrial.html">Industrial</a><a href="locales-comerciales.html">Comercial</a><a href="remodelaciones.html">Residencial</a><a href="proyectos.html">Proyectos</a><a href="empresa.html">Nosotros</a><a class="btn btn-naranjo" aria-current="page" href="presupuesto.html">Presupuesto</a></nav>
 </div></header>
 <main id="contenido" tabindex="-1">
 <section class="ph"><div class="wrap"><p class="migas"><a href="index.html">Inicio</a> / Manos Expertas</p><h1>Presupuesto de pintura y remodelación</h1><p class="bajada">Cuéntanos qué quieres renovar. Si aún no conoces las medidas, usa la calculadora de superficie para estimar la pintura.</p></div></section><div class="wrap"><a class="btn btn-azul" href="#calculadora">Ir a la calculadora</a></div><section class="sec"><div class="wrap split arriba">
@@ -49,40 +49,40 @@
 <a href="https://wa.me/56984251879" class="btn btn-linea">Escribir por WhatsApp</a>
 </form></div>
 </div></section><section class="sec sec-sup" id="calculadora"><div class="wrap">
-<p class="kicker">Planifica tu proyecto</p>
 <h2>¿Cuánta pintura necesitas?</h2>
-<p>Ingresa las medidas interiores de un recinto rectangular. Los valores iniciales son un ejemplo.</p>
+<p>Cambia las medidas del ejemplo por las de tu habitación. El resultado se actualiza al escribir.</p>
 <noscript>Activa JavaScript para calcular la superficie.</noscript>
 <form id="calc" class="calc" hidden>
 <div class="calc-form">
-<fieldset><legend>01 · Superficies</legend>
+<fieldset><legend>¿Qué vas a pintar?</legend>
 <div class="calc-picks">
 <label class="chk"><input type="checkbox" id="c-muros" checked> Muros</label>
-<label class="chk"><input type="checkbox" id="c-cielo" checked> Cielo</label>
+<label class="chk"><input type="checkbox" id="c-cielo" checked> Cielo (techo)</label>
 </div></fieldset>
-<div class="fila">
-<label>Recinto<select id="c-tipo"><option>Vivienda</option><option>Oficina</option><option>Local</option><option>Bodega</option></select></label>
-<label>Recintos iguales<input type="number" min="1" max="100" required value="1" id="c-cantidad"></label>
-</div>
-<fieldset><legend>02 · Medidas por recinto</legend>
+<fieldset><legend>¿Cuánto mide la habitación?</legend>
+<p class="nota">Mide el largo y el ancho en el piso. Para la altura, mide desde el piso hasta el cielo.</p>
 <div class="calc-dims">
 <label>Largo (m)<input type="number" inputmode="decimal" required min=".1" max="200" step=".01" value="4" id="c-largo"></label>
 <label>Ancho (m)<input type="number" inputmode="decimal" required min=".1" max="200" step=".01" value="3.5" id="c-ancho"></label>
-<label>Altura (m)<input type="number" inputmode="decimal" required min=".1" max="30" step=".01" value="2.4" id="c-alto"></label>
+<label id="altura-campo">Altura (m)<input type="number" inputmode="decimal" required min=".1" max="30" step=".01" value="2.4" id="c-alto"></label>
 </div></fieldset>
-<fieldset id="aberturas"><legend>03 · Descuentos por recinto</legend>
+<fieldset id="aberturas"><legend>¿Cuántas puertas y ventanas hay?</legend>
 <div class="fila">
 <label>Puertas<input type="number" required min="0" max="100" value="1" id="c-puertas"></label>
 <label>Ventanas<input type="number" required min="0" max="100" value="1" id="c-ventanas"></label>
 </div>
-<details><summary>Ajustar medidas de puertas y ventanas</summary>
+<details><summary>Cambiar el tamaño de puertas y ventanas</summary>
 <div class="fila">
 <label>Ancho puerta (m)<input id="c-pa" type="number" min=".01" max="200" step=".01" required value=".9"></label>
 <label>Alto puerta (m)<input id="c-ph" type="number" min=".01" max="30" step=".01" required value="2"></label>
 <label>Ancho ventana (m)<input id="c-va" type="number" min=".01" max="200" step=".01" required value="1.2"></label>
 <label>Alto ventana (m)<input id="c-vh" type="number" min=".01" max="30" step=".01" required value="1.25"></label>
 </div></details></fieldset>
-<fieldset><legend>Aplicación y materiales</legend>
+<details id="opciones-pintura"><summary>Más opciones: recintos, manos y precio</summary><div class="fila">
+<label>Recinto<select id="c-tipo"><option>Sin especificar</option><option>Vivienda</option><option>Oficina</option><option>Local</option><option>Bodega</option></select></label>
+<label>Recintos iguales<input type="number" min="1" max="100" required value="1" id="c-cantidad"></label>
+</div>
+<fieldset><legend>Pintura</legend>
 <div class="fila">
 <label>Manos en muros<select id="c-manos"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
 <label>Manos en cielo<select id="c-capas"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
@@ -90,27 +90,28 @@
 <label>Reserva (%)<input id="c-margen" type="number" required min="0" max="50" value="10"></label>
 </div>
 <label>Precio por litro (CLP, opcional)<input id="c-precio" type="number" min="1" max="1000000" placeholder="Usa el precio de tu pintura"></label>
-</fieldset>
+</fieldset></details>
 <a class="btn btn-azul calc-jump" href="#resumen-pintura">Ver resultado</a>
 <button class="btn btn-linea" type="reset">Restablecer ejemplo</button>
 </div>
 <div class="calc-plano">
 <div class="calc-sheet" tabindex="-1" id="resumen-pintura">
-<h3>Resumen de pintura</h3>
+<h3>Pintura estimada</h3>
 <p role="alert" id="calc-error"></p>
 <div id="calc-result">
-<svg id="calc-svg" viewBox="0 0 420 268" role="img" aria-label="Vista esquemática del recinto con el cielo separado"></svg>
+<svg id="calc-svg" viewBox="0 0 360 184" role="img" aria-label="Habitación vista desde arriba"></svg>
 <div aria-live="polite" aria-atomic="true">
-<dl class="calc-lines">
-<div><dt>Descuento por aberturas</dt><dd id="r-desc"></dd></div>
-<div><dt>Muros netos</dt><dd id="r-muros"></dd></div>
+<div class="calc-sum"><span>Necesitarás aproximadamente</span><strong id="r-litros"></strong><span id="r-galones"></span></div>
+<p id="r-precio"></p><p id="supuestos" class="nota"></p></div>
+<details><summary>Ver superficies y litros por separado</summary><dl class="calc-lines">
+<div><dt>Puertas y ventanas descontadas</dt><dd id="r-desc"></dd></div>
+<div><dt>Muros por pintar</dt><dd id="r-muros"></dd></div>
 <div><dt>Cielo</dt><dd id="r-cielo"></dd></div>
 <div><dt>Superficie total</dt><dd id="r-total"></dd></div>
 </dl>
-<div class="calc-sum"><span>Pintura con reserva</span><strong id="r-litros"></strong><span id="r-galones"></span></div>
-<p id="r-precio"></p></div>
+</details>
 </div>
-<p class="nota">Estimación para cuatro muros y cielo plano según tu selección. Ajusta el rendimiento según el envase. El costo solo considera pintura, sin preparación, herramientas ni mano de obra.</p>
+<p class="nota">Cálculo para una habitación rectangular. Revisa el rendimiento en el envase. El precio solo incluye pintura.</p>
 <button class="btn btn-naranjo" id="calc-enviar" type="submit">Cotizar por WhatsApp</button>
 <p class="nota">Al abrir WhatsApp se comparten las medidas y el cálculo. El precio que ingreses queda en tu dispositivo.</p>
 </div></div></form></div></section>
@@ -120,7 +121,7 @@
     <div><a class="placa-logo" href="index.html"><img src="img/logo-manos-expertas-claro.webp" alt="Manos Expertas" loading="lazy" width="770" height="244" srcset="img/logo-manos-expertas-claro-360.webp 360w, img/logo-manos-expertas-claro.webp 770w" sizes="172px"></a>
       <p>Constructora de pintura, terminaciones y remodelaciones residenciales, comerciales e industriales en la zona central de Chile.</p></div>
     <div><h2 class="h3">Servicios</h2><ul><li><a href="pintura-industrial.html">Pintura industrial y pisos epóxicos</a></li><li><a href="locales-comerciales.html">Locales comerciales y oficinas</a></li><li><a href="remodelaciones.html">Casas y departamentos</a></li><li><a href="guia-pintar-sin-cerrar.html">Guía para pintar sin cerrar</a></li></ul></div>
-    <div><h2 class="h3">Empresa</h2><ul><li><a href="empresa.html">Quiénes somos</a></li><li><a href="proyectos.html">Proyectos</a></li><li><a href="#contacto">Calculadora y presupuesto</a></li><li><a href="https://www.instagram.com/manosexpertas_chile/" target="_blank" rel="noopener">Instagram</a></li><li><a href="privacidad.html">Política de Privacidad</a></li></ul></div>
+    <div><h2 class="h3">Nosotros</h2><ul><li><a href="empresa.html">Quiénes somos</a></li><li><a href="proyectos.html">Proyectos</a></li><li><a href="#contacto">Calculadora y presupuesto</a></li><li><a href="https://www.instagram.com/manosexpertas_chile/" target="_blank" rel="noopener">Instagram</a></li><li><a href="privacidad.html">Política de Privacidad</a></li></ul></div>
     <div><h2 class="h3">Contacto</h2><p>Av. Providencia 1208, oficina 1603, Providencia</p>
       <ul><li><a href="tel:+56984251879">+56 9 8425 1879</a></li><li><a href="https://api.whatsapp.com/send?phone=56984251879&amp;text=Hola%20Manos%20Expertas%2C%20quiero%20pedir%20un%20presupuesto." target="_blank" rel="noopener">WhatsApp directo</a></li><li><a href="mailto:contacto@manos-expertas.cl">contacto@manos-expertas.cl</a></li></ul></div>
   </div>
