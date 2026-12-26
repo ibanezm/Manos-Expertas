@@ -1,0 +1,34 @@
+<section class="agenda sec-sup">
+<div class="wrap">
+<header>
+<p class="zoom-info"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="5" width="15" height="14" rx="3"></rect><path d="M18 10l5-4v12l-5-4z"></path></svg>Videollamada por Zoom · 30 minutos</p>
+<h1>Conversemos sobre tu proyecto</h1>
+<p>Cuéntanos qué quieres pintar o remodelar. Revisaremos tus dudas y veremos juntos si hace falta una visita a la obra.</p></header>
+<div class="agenda-card">
+<h2>Propón un día y una hora</h2>
+<p>Hora de Santiago de Chile. Revisaremos la disponibilidad y te enviaremos el enlace de Zoom por correo cuando confirmemos la reunión.</p>
+<noscript>Solicita tu reunión en <a href="mailto:contacto@manos-expertas.cl">contacto@manos-expertas.cl</a> o llama al +56 9 8425 1879.</noscript>
+<form id="cita" method="post" hidden>
+<div class="agenda-grid" id="dias" role="group" aria-label="Día de la reunión"></div>
+<p id="fecha" aria-live="polite"></p>
+<div class="agenda-grid" id="horas" role="group" aria-label="Hora de inicio"></div>
+<div id="detalle" hidden>
+<h3 id="elegido" aria-live="polite"></h3>
+<div class="fila"><label>Nombre<input type="text" name="nombre" autocomplete="name" required maxlength="80" pattern=".*\S.*"></label>
+<label>Teléfono (opcional)<input type="tel" name="telefono" autocomplete="tel" maxlength="24" pattern="[+ ]*([0-9] *){7,15}"></label></div>
+<label>Correo electrónico<input type="email" name="email" autocomplete="email" required maxlength="180"></label>
+<label>¿De qué te gustaría hablar?<textarea name="proyecto" rows="3" maxlength="600" placeholder="Por ejemplo, renovar una oficina en Providencia."></textarea></label>
+<label class="consent"><input type="checkbox" name="consentimiento" value="Solicitud de reunión v1" required><span>Autorizo a Manos Expertas a contactarme para coordinar la reunión según su <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+<button id="solicitar" class="btn btn-naranjo" type="submit">Revisar solicitud</button>
+<div id="revision" hidden>
+<h3>Envía tu solicitud</h3>
+<p>Elige un canal y pulsa <strong>Enviar</strong> en la aplicación que se abra. La hora queda pendiente de confirmación.</p>
+<div class="fila">
+<a href="https://wa.me/56984251879" id="pedir-wa" class="btn btn-azul" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+<a href="mailto:contacto@manos-expertas.cl" id="pedir-email" class="btn btn-linea">Abrir correo</a>
+</div>
+<label>Mensaje para Manos Expertas<textarea id="texto-cita" rows="7" readonly></textarea></label>
+<p class="nota">Si no se abre tu correo, copia el mensaje y envíalo a <strong>contacto@manos-expertas.cl</strong>.</p>
+<button id="copiar-cita" type="button" class="btn btn-linea">Copiar mensaje</button>
+</div>
+</div><p role="status" id="aviso"></p></form></div></div></section>

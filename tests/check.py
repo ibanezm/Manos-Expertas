@@ -61,7 +61,7 @@ class Check(HTMLParser):
 
 pages={p.name:Check(p) for p in Path('.').glob('*.html')}
 pages['contact/'] = Check(Path('contact/index.html'))
-assert len(pages)==10
+assert len(pages)==11
 assert {p.canonical for p in pages.values()}=={n.text for n in ET.parse('sitemap.xml').findall('.//{*}loc')}
 for alias, source in [('about','empresa'),('privacy','privacidad')]:
     copy = Check(Path(alias, 'index.html'))
@@ -93,3 +93,22 @@ for name,page in pages.items():
     expected = int(name in ('index.html','empresa.html','about/','proyectos.html'))
     assert page.html.count('https://cdn.featurable.com/widget/v2/embed.js') == expected
     assert page.html.count('id="featurable-462d477e-86ac-4ae2-a5a1-1a51bca47c3b" data-featurable-async data-location-code="es"') == expected
+
+for name in ('index.html','empresa.html','about/'):
+    strip = pages[name].html.split('class="marcas-cinta">')[1].split('</div>')[0]
+    first, copy, _ = strip.split('</ul>')
+    assert first.split('<ul>')[1] == copy.split('<ul aria-hidden="true">')[1]
+    assert len(set(re.findall(r'src="img/clientes/([^"]+)"', first))) == 8
+for page in pages.values():
+    assert 'agenda.html">Agendar reunión' in page.html
+booking = pages['agenda.html'].html
+assert 'Videollamada por Zoom' in booking
+assert 'zoom.us/j/' not in booking
+assert ('id="cita"' in booking) != ('reserva-directa' in booking)
+booking_url = json.loads(Path('src/empresa.json').read_text()).get('booking_url', '')
+if 'manosexpertas.zohobookings.com/portal-embed' in booking_url:
+    assert re.fullmatch(r'https://manosexpertas\.zohobookings\.com/portal-embed#/[0-9]+', booking_url)
+    assert booking.count('<iframe ') == 1 and f'src="{booking_url}"' in booking
+    assert f'href="{booking_url}"' in booking
+    assert 'agenda.js?' not in booking and 'Bookings.buttonModal' not in booking
+    assert 'Zoho Bookings' in pages['privacy/'].html

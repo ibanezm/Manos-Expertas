@@ -78,6 +78,20 @@ if (process.argv.includes('--live')) {
         } else if (Accept==='text/html') {
           assert.match(mime,/^text\/html\b/);
           if (path!==probe) {
+            assert(body.includes('agenda.html">Agendar reunión'));
+            if (path==='/agenda.html') {
+              const booking=JSON.parse(read('src/empresa.json')).booking_url;
+              assert(body.includes('src="'+booking+'"') && body.includes('href="'+booking+'"'));
+            }
+            if (path==='/' || path==='/empresa.html') {
+              const logos=new Set(Array.from(body.matchAll(/src="(img\/clientes\/[^"]+)"/g), m=>m[1]));
+              assert.equal(logos.size,8);
+              if (path==='/') for (const logo of logos) {
+                const asset=await fetch(new URL(logo,r.url),{signal:AbortSignal.timeout(10000)});
+                assert(asset.ok && asset.headers.get('content-type')?.startsWith('image/'),logo);
+                assert((await asset.arrayBuffer()).byteLength>0,logo);
+              }
+            }
             const graph=JSON.parse(body.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
             assert(graph.some(e=>e['@type'].includes('HousePainter') && e.description));
             if (/^\/(about|contact|privacy)\/?$/.test(path)) assert(body.split('<main')[1].split('</main>')[0].replace(/<[^>]*>/g,'').trim().length>=500);
