@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/agent-check.yml']
+    paths: ['.github/workflows/agent-check.yml', 'tests/agents.mjs']
 permissions:
   contents: read
 jobs:

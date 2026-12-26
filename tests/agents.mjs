@@ -39,6 +39,27 @@ for (const host of ['manos-expertas.cl','www.manos-expertas.cl']) {
   assert.equal(await (await request('/empresa.html','text/markdown')).text(),read('empresa.html'));
 }
 console.log('OK local negotiation, errors, guide and links');
+function checkRobots(body) {
+  const original = read('robots.txt').trim();
+  const served = body.replaceAll('\r\n','\n').trim();
+  if (served === original) return;
+  assert(served.startsWith('# As a condition of accessing this web'), 'Unexpected robots prefix');
+  assert(served.endsWith('\n'+original), 'Missing original crawl policy or sitemap');
+  const prefix = served.slice(0,-original.length);
+  let agent;
+  for (const line of prefix.split('\n')) {
+    const [key, value] = line.split('#')[0].split(':').map(s=>s.trim());
+    if (key.toLowerCase()==='user-agent') agent=value;
+    if (key.toLowerCase()==='disallow' && value) {
+      console.log('Managed restriction', agent, value);
+      assert(agent && agent!=='*', 'General access restricted');
+    }
+  }
+}
+const prefix = '# As a condition of accessing this website\nUser-agent: ';
+checkRobots(prefix+'ExampleBot\nDisallow: /\n'+read('robots.txt'));
+assert.throws(()=>checkRobots(prefix+'*\nDisallow: /\n'+read('robots.txt')));
+assert.throws(()=>checkRobots(prefix+'ExampleBot'));
 if (process.argv.includes('--live')) {
   let errors = 0;
   for (const host of ['www.manos-expertas.cl','manos-expertas.cl']) {
@@ -61,7 +82,8 @@ if (process.argv.includes('--live')) {
             assert(graph.some(e=>e['@type'].includes('HousePainter') && e.description));
             if (/^\/(about|contact|privacy)\/?$/.test(path)) assert(body.split('<main')[1].split('</main>')[0].replace(/<[^>]*>/g,'').trim().length>=500);
           }
-        } else assert.equal(body.trim(),read('.'+path).trim());
+        } else if (path==='/robots.txt') checkRobots(body);
+        else assert.equal(body.trim(),read('.'+path).trim());
         if (path==='/' || path===probe) assert.match(r.headers.get('vary')||'',/(^|,)\s*accept\s*(,|$)/i);
       } catch (err) { errors++; console.error(host,path,err.cause?.code || err.message.slice(0,100)); }
     }
